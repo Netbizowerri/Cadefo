@@ -1,0 +1,8 @@
+{
+  "name": "CADEFO — Christian Africa Development Foundation",
+  "description": "Official web application for the Christian Africa Development Foundation (CADEFO) and the World Christian Business Club: online membership registration, Paystack payments, E-Book delivery, 20% referral rewards, Challenge College, Chaplaincy, Insurance Group, and News.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
