@@ -202,7 +202,7 @@ export function BusinessClubJoinPage() {
     return (
       <section className="py-20 bg-[#FAF8F3] text-center px-4">
         <div className="max-w-md mx-auto bg-white border border-[#E5DFD3] rounded-2xl p-8">
-          <p className="font-serif text-xl font-semibold text-[#16325C]">
+          <p className="font-serif text-xl font-semibold text-[#144024]">
             Confirming Payment & Issuing Membership Number...
           </p>
           <p className="mt-2 text-sm text-stone-600">
@@ -220,10 +220,10 @@ export function BusinessClubJoinPage() {
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-emerald-50 text-emerald-700 mb-5">
             <CheckCircle2 className="w-8 h-8" />
           </div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#B47B1E]">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#8F650D]">
             Membership Activated
           </p>
-          <h1 className="font-serif text-3xl font-semibold text-[#16325C] mt-2">
+          <h1 className="font-serif text-3xl font-semibold text-[#144024] mt-2">
             Welcome to the World Christian Business Club, {success.fullName}
           </h1>
           <p className="mt-3 text-sm text-stone-600">
@@ -236,7 +236,7 @@ export function BusinessClubJoinPage() {
           <div className="mt-6 bg-[#FAF8F3] border border-[#E5DFD3] rounded-xl p-5 flex items-center justify-between gap-4">
             <div className="text-left">
               <p className="text-xs text-stone-500">Your Membership Number</p>
-              <p className="font-mono text-2xl font-bold text-[#16325C] tracking-wide mt-0.5">
+              <p className="font-mono text-2xl font-bold text-[#144024] tracking-wide mt-0.5">
                 {success.membershipNumber}
               </p>
               <p className="text-xs text-stone-500 mt-1">
@@ -246,7 +246,7 @@ export function BusinessClubJoinPage() {
             <button
               type="button"
               onClick={copyMembershipNumber}
-              className="px-3.5 py-2 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 text-xs font-semibold text-[#16325C] inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 text-xs font-semibold text-[#144024] inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Copy className="w-3.5 h-3.5" aria-hidden="true" />
               {copied ? 'Copied' : 'Copy ID'}
@@ -256,7 +256,7 @@ export function BusinessClubJoinPage() {
           <div className="mt-7 flex flex-col sm:flex-row gap-3">
             <a
               href={success.ebookDownloadUrl}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#B47B1E] hover:bg-[#9C6816] text-white font-semibold text-sm transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#8F650D] hover:bg-[#755108] text-white font-semibold text-sm transition-colors"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
               Download Your Free E-Book (PDF)
@@ -264,7 +264,7 @@ export function BusinessClubJoinPage() {
             <button
               type="button"
               onClick={() => navigate('/business-club/account')}
-              className="flex-1 px-5 py-3 rounded-lg bg-[#16325C] hover:bg-[#0F2342] text-white font-semibold text-sm cursor-pointer transition-colors"
+              className="flex-1 px-5 py-3 rounded-lg bg-[#144024] hover:bg-[#0B180F] text-white font-semibold text-sm cursor-pointer transition-colors"
             >
               Open Member Dashboard
             </button>
@@ -282,15 +282,15 @@ export function BusinessClubJoinPage() {
     <section className="py-12 lg:py-16 bg-[#FAF8F3]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="mb-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#B47B1E] mb-2">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#8F650D] mb-2">
             World Christian Business Club
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#16325C]">
+          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#144024]">
             Member Registration ({formatNaira(publicConfig.membershipFeeKobo)}/Year)
           </h1>
           <p className="mt-2 text-sm sm:text-base text-stone-600">
             Already registered?{' '}
-            <Link to="/business-club/login" className="font-semibold text-[#16325C] underline">
+            <Link to="/business-club/login" className="font-semibold text-[#144024] underline">
               Log in with your Membership Number
             </Link>
             .
@@ -299,17 +299,17 @@ export function BusinessClubJoinPage() {
 
         {/* Paystack Checkout Panel when awaiting payment confirmation */}
         {checkout && (
-          <div className="mb-8 bg-white border border-[#B47B1E] rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div className="mb-8 bg-white border border-[#8F650D] rounded-2xl p-6 sm:p-8 shadow-sm">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#B47B1E]">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#8F650D]">
                   Paystack Checkout Ready
                 </p>
-                <h2 className="font-serif text-2xl font-semibold text-[#16325C] mt-1">
+                <h2 className="font-serif text-2xl font-semibold text-[#144024] mt-1">
                   Complete Annual Fee Payment
                 </h2>
               </div>
-              <span className="font-mono text-xl font-bold text-[#16325C] tabular-nums">
+              <span className="font-mono text-xl font-bold text-[#144024] tabular-nums">
                 {formatNaira(checkout.amountKobo)}
               </span>
             </div>
@@ -335,7 +335,7 @@ export function BusinessClubJoinPage() {
                 type="button"
                 onClick={handleConfirmCheckoutPayment}
                 disabled={verifying}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#16325C] hover:bg-[#0F2342] text-white font-semibold text-sm cursor-pointer disabled:opacity-60"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#144024] hover:bg-[#0B180F] text-white font-semibold text-sm cursor-pointer disabled:opacity-60"
               >
                 <CreditCard className="w-4 h-4" aria-hidden="true" />
                 {verifying
@@ -376,7 +376,7 @@ export function BusinessClubJoinPage() {
 
             {/* Personal Details */}
             <div>
-              <h2 className="font-serif text-xl font-semibold text-[#16325C] mb-4">
+              <h2 className="font-serif text-xl font-semibold text-[#144024] mb-4">
                 1. Personal & Ministry Details
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -512,7 +512,7 @@ export function BusinessClubJoinPage() {
 
             {/* WHO INTRODUCES YOU? */}
             <div className="pt-5 border-t border-[#E5DFD3]">
-              <h2 className="font-serif text-xl font-semibold text-[#16325C] mb-1">
+              <h2 className="font-serif text-xl font-semibold text-[#144024] mb-1">
                 2. Who Introduces You? (Optional)
               </h2>
               <p className="text-xs text-stone-600 mb-3">
@@ -549,7 +549,7 @@ export function BusinessClubJoinPage() {
 
             {/* Optional Bank Transfer Details for Referral Payouts */}
             <div className="pt-5 border-t border-[#E5DFD3]">
-              <h2 className="font-serif text-xl font-semibold text-[#16325C] mb-1">
+              <h2 className="font-serif text-xl font-semibold text-[#144024] mb-1">
                 3. Bank Details for Referral Reward Payouts (Optional)
               </h2>
               <p className="text-xs text-stone-600 mb-3">
@@ -583,7 +583,7 @@ export function BusinessClubJoinPage() {
 
             {/* Password & Terms */}
             <div className="pt-5 border-t border-[#E5DFD3]">
-              <h2 className="font-serif text-xl font-semibold text-[#16325C] mb-4">
+              <h2 className="font-serif text-xl font-semibold text-[#144024] mb-4">
                 4. Account Security
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -628,11 +628,11 @@ export function BusinessClubJoinPage() {
                 />
                 <span className="text-sm text-stone-700">
                   I accept the{' '}
-                  <Link to="/terms" className="text-[#16325C] underline font-medium">
+                  <Link to="/terms" className="text-[#144024] underline font-medium">
                     Membership Terms
                   </Link>{' '}
                   and{' '}
-                  <Link to="/privacy-policy" className="text-[#16325C] underline font-medium">
+                  <Link to="/privacy-policy" className="text-[#144024] underline font-medium">
                     Privacy Policy (NDPA)
                   </Link>
                   .
@@ -642,13 +642,13 @@ export function BusinessClubJoinPage() {
 
             <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#E5DFD3]">
               <div className="flex items-center gap-2 text-xs text-stone-600">
-                <Lock className="w-4 h-4 text-[#16325C]" aria-hidden="true" />
+                <Lock className="w-4 h-4 text-[#144024]" aria-hidden="true" />
                 <span>Secured via Paystack · Instant Membership Number & E-Book</span>
               </div>
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-7 py-3.5 rounded-lg bg-[#B47B1E] hover:bg-[#9C6816] text-white font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="px-7 py-3.5 rounded-lg bg-[#8F650D] hover:bg-[#755108] text-white font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                 {submitting

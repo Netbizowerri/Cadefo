@@ -245,9 +245,9 @@ export function AdminDashboardPage() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <CadefoCrest className="w-7 h-7" />
-              <span className="font-serif text-xl font-bold text-[#16325C]">CADEFO Admin</span>
+              <span className="font-serif text-xl font-bold text-[#144024]">CADEFO Admin</span>
             </div>
-            <Link to="/" className="text-xs font-semibold text-stone-500 hover:text-[#16325C]">
+            <Link to="/" className="text-xs font-semibold text-stone-500 hover:text-[#144024]">
               Public Site
             </Link>
           </div>
@@ -261,10 +261,10 @@ export function AdminDashboardPage() {
           {needsBootstrap ? (
             <form onSubmit={handleBootstrap} className="space-y-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#B47B1E]">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#8F650D]">
                   First-Run Admin Setup
                 </p>
-                <h1 className="font-serif text-2xl font-semibold text-[#16325C] mt-1">
+                <h1 className="font-serif text-2xl font-semibold text-[#144024] mt-1">
                   Claim Super Admin Account
                 </h1>
                 <p className="text-xs text-stone-600 mt-1">
@@ -302,7 +302,7 @@ export function AdminDashboardPage() {
               />
               <button
                 type="submit"
-                className="w-full py-3 rounded-lg bg-[#16325C] hover:bg-[#0F2342] text-white font-semibold text-sm cursor-pointer"
+                className="w-full py-3 rounded-lg bg-[#144024] hover:bg-[#0B180F] text-white font-semibold text-sm cursor-pointer"
               >
                 Create Super Admin & Enter
               </button>
@@ -310,7 +310,7 @@ export function AdminDashboardPage() {
           ) : (
             <form onSubmit={handleAdminLogin} className="space-y-4">
               <div>
-                <h1 className="font-serif text-2xl font-semibold text-[#16325C]">
+                <h1 className="font-serif text-2xl font-semibold text-[#144024]">
                   Staff Sign In
                 </h1>
                 <p className="text-xs text-stone-600 mt-1">
@@ -337,7 +337,7 @@ export function AdminDashboardPage() {
               />
               <button
                 type="submit"
-                className="w-full py-3 rounded-lg bg-[#16325C] hover:bg-[#0F2342] text-white font-semibold text-sm cursor-pointer"
+                className="w-full py-3 rounded-lg bg-[#144024] hover:bg-[#0B180F] text-white font-semibold text-sm cursor-pointer"
               >
                 Sign In to Admin
               </button>
@@ -376,14 +376,14 @@ export function AdminDashboardPage() {
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[#FAF8F3]">
       {/* Sidebar */}
-      <aside className="w-full lg:w-64 bg-[#0F2342] text-stone-200 shrink-0 flex flex-col justify-between p-5">
+      <aside className="w-full lg:w-64 bg-[#0B180F] text-stone-200 shrink-0 flex flex-col justify-between p-5">
         <div>
           <div className="flex items-center justify-between lg:justify-start gap-2.5 pb-5 border-b border-white/10">
             <div className="flex items-center gap-2.5">
               <CadefoCrest className="w-7 h-7" />
               <span className="font-serif text-lg font-bold text-white">CADEFO Admin</span>
             </div>
-            <Link to="/" className="lg:hidden text-xs text-[#E2B25C]">
+            <Link to="/" className="lg:hidden text-xs text-[#E5C158]">
               Public Site
             </Link>
           </div>
@@ -398,7 +398,7 @@ export function AdminDashboardPage() {
                   onClick={() => setTab(item.id)}
                   className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                     tab === item.id
-                      ? 'bg-[#B47B1E] text-white'
+                      ? 'bg-[#8F650D] text-white'
                       : 'text-stone-300 hover:bg-white/10 hover:text-white'
                   }`}
                 >
@@ -417,7 +417,7 @@ export function AdminDashboardPage() {
             </p>
           </div>
           <div className="flex items-center justify-between">
-            <Link to="/" className="text-[#E2B25C] hover:underline">
+            <Link to="/" className="text-[#E5C158] hover:underline">
               View Public Site
             </Link>
             <button
@@ -444,7 +444,7 @@ export function AdminDashboardPage() {
         {tab === 'overview' && overview && (
           <div className="space-y-8">
             <div>
-              <h1 className="font-serif text-3xl font-semibold text-[#16325C]">
+              <h1 className="font-serif text-3xl font-semibold text-[#144024]">
                 Foundation Overview
               </h1>
               <p className="text-sm text-stone-600 mt-1">
@@ -472,7 +472,7 @@ export function AdminDashboardPage() {
                   <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                     {stat.label}
                   </p>
-                  <p className="font-mono text-2xl font-bold text-[#16325C] mt-2 tabular-nums">
+                  <p className="font-mono text-2xl font-bold text-[#144024] mt-2 tabular-nums">
                     {stat.val}
                   </p>
                 </div>
@@ -480,7 +480,7 @@ export function AdminDashboardPage() {
             </div>
 
             <div className="bg-white border border-[#E5DFD3] rounded-2xl p-6">
-              <h2 className="font-serif text-xl font-semibold text-[#16325C] mb-4">
+              <h2 className="font-serif text-xl font-semibold text-[#144024] mb-4">
                 Recent Audit Log
               </h2>
               <div className="divide-y divide-stone-100 text-sm">
@@ -490,7 +490,7 @@ export function AdminDashboardPage() {
                   overview.recentLogs.map((log) => (
                     <div key={log.id} className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
                       <div>
-                        <span className="font-semibold text-[#16325C]">{log.action}</span>
+                        <span className="font-semibold text-[#144024]">{log.action}</span>
                         <span className="text-stone-500"> — {log.details}</span>
                       </div>
                       <span className="text-xs text-stone-500 font-mono">
@@ -508,7 +508,7 @@ export function AdminDashboardPage() {
         {tab === 'members' && (
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <h1 className="font-serif text-3xl font-semibold text-[#16325C]">
+              <h1 className="font-serif text-3xl font-semibold text-[#144024]">
                 Business Club Members
               </h1>
               <div className="flex flex-wrap gap-3">
@@ -522,7 +522,7 @@ export function AdminDashboardPage() {
                 <button
                   type="button"
                   onClick={() => downloadProtectedFile('/api/admin/members/export.csv', 'cadefo-members.csv')}
-                  className="px-4 py-2 rounded-lg bg-[#16325C] text-white text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-[#144024] text-white text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   Export CSV
@@ -549,7 +549,7 @@ export function AdminDashboardPage() {
                     const resolved = Boolean(m['referrerResolved']);
                     return (
                       <tr key={id}>
-                        <td className="py-3 pr-4 font-mono font-semibold text-[#16325C]">
+                        <td className="py-3 pr-4 font-mono font-semibold text-[#144024]">
                           {String(m['membershipNumber'] || 'Pending')}
                         </td>
                         <td className="py-3 pr-4 font-medium">{String(m['fullName'])}</td>
@@ -589,7 +589,7 @@ export function AdminDashboardPage() {
                                     void loadTabData('members');
                                   }
                                 }}
-                                className="px-2 py-1 bg-[#B47B1E] text-white rounded text-xs cursor-pointer"
+                                className="px-2 py-1 bg-[#8F650D] text-white rounded text-xs cursor-pointer"
                               >
                                 Match “{String(m['referrerNameText'] || '')}”
                               </button>
@@ -607,7 +607,7 @@ export function AdminDashboardPage() {
                               });
                               void loadTabData('members');
                             }}
-                            className="text-xs font-semibold text-[#16325C] hover:text-[#B47B1E] cursor-pointer"
+                            className="text-xs font-semibold text-[#144024] hover:text-[#8F650D] cursor-pointer"
                           >
                             {status === 'suspended' ? 'Reactivate' : 'Suspend'}
                           </button>
@@ -625,7 +625,7 @@ export function AdminDashboardPage() {
         {tab === 'payments' && (
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <h1 className="font-serif text-3xl font-semibold text-[#16325C]">
+              <h1 className="font-serif text-3xl font-semibold text-[#144024]">
                 Payments & Manual Entries
               </h1>
               <button
@@ -633,7 +633,7 @@ export function AdminDashboardPage() {
                 onClick={() =>
                   downloadProtectedFile('/api/admin/payments/export.csv', 'cadefo-payments.csv')
                 }
-                className="px-4 py-2 rounded-lg bg-[#16325C] text-white text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer w-fit"
+                className="px-4 py-2 rounded-lg bg-[#144024] text-white text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer w-fit"
               >
                 <Download className="w-4 h-4" />
                 Export CSV
@@ -661,7 +661,7 @@ export function AdminDashboardPage() {
               }}
               className="bg-white border border-[#E5DFD3] rounded-2xl p-6 space-y-4"
             >
-              <h2 className="font-serif text-lg font-semibold text-[#16325C]">
+              <h2 className="font-serif text-lg font-semibold text-[#144024]">
                 Record Manual Bank Transfer / Other Payment (Levies & Donations)
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -717,7 +717,7 @@ export function AdminDashboardPage() {
               </div>
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-lg bg-[#B47B1E] text-white text-sm font-semibold cursor-pointer"
+                className="px-5 py-2.5 rounded-lg bg-[#8F650D] text-white text-sm font-semibold cursor-pointer"
               >
                 Record & Confirm Payment
               </button>
@@ -769,7 +769,7 @@ export function AdminDashboardPage() {
           <div className="space-y-6">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div>
-                <h1 className="font-serif text-3xl font-semibold text-[#16325C]">
+                <h1 className="font-serif text-3xl font-semibold text-[#144024]">
                   Referrals & 20% Reward Ledger
                 </h1>
                 <p className="text-sm text-stone-600 mt-1">
@@ -789,7 +789,7 @@ export function AdminDashboardPage() {
                     setNotice(`Monthly activation complete: ${d.activatedCount} reward(s) activated.`);
                     void loadTabData('referrals');
                   }}
-                  className="px-4 py-2 rounded-lg bg-[#16325C] text-white text-sm font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-[#144024] text-white text-sm font-semibold cursor-pointer"
                 >
                   Run Monthly Activation
                 </button>
@@ -806,7 +806,7 @@ export function AdminDashboardPage() {
                     );
                     void loadTabData('referrals');
                   }}
-                  className="px-4 py-2 rounded-lg border border-[#16325C] text-[#16325C] text-sm font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-lg border border-[#144024] text-[#144024] text-sm font-semibold cursor-pointer"
                 >
                   Activate All Pending
                 </button>
@@ -818,7 +818,7 @@ export function AdminDashboardPage() {
                       'cadefo-referral-payouts.csv',
                     )
                   }
-                  className="px-4 py-2 rounded-lg bg-[#B47B1E] text-white text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-[#8F650D] text-white text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   Export Payouts CSV
@@ -910,7 +910,7 @@ export function AdminDashboardPage() {
         {/* 5. CHAPLAIN APPLICATIONS */}
         {tab === 'chaplains' && (
           <div className="space-y-6">
-            <h1 className="font-serif text-3xl font-semibold text-[#16325C]">
+            <h1 className="font-serif text-3xl font-semibold text-[#144024]">
               Chaplaincy Applications
             </h1>
             <div className="space-y-4">
@@ -928,7 +928,7 @@ export function AdminDashboardPage() {
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                          <h2 className="font-serif text-xl font-semibold text-[#16325C]">
+                          <h2 className="font-serif text-xl font-semibold text-[#144024]">
                             {String(c['fullName'])} — {String(c['ministerialPosition'])}
                           </h2>
                           <p className="text-xs text-stone-600">
@@ -999,7 +999,7 @@ export function AdminDashboardPage() {
                             });
                             setNotice('Notes saved.');
                           }}
-                          className="px-3 py-1.5 rounded-lg bg-[#16325C] text-white text-xs font-semibold cursor-pointer"
+                          className="px-3 py-1.5 rounded-lg bg-[#144024] text-white text-xs font-semibold cursor-pointer"
                         >
                           Save Note
                         </button>
@@ -1015,12 +1015,12 @@ export function AdminDashboardPage() {
         {/* 6. INSURANCE */}
         {tab === 'insurance' && (
           <div className="space-y-8">
-            <h1 className="font-serif text-3xl font-semibold text-[#16325C]">
+            <h1 className="font-serif text-3xl font-semibold text-[#144024]">
               Members’ Life Insurance Group
             </h1>
 
             <div className="bg-white border border-[#E5DFD3] rounded-2xl p-6 space-y-4">
-              <h2 className="font-serif text-xl font-semibold text-[#16325C]">
+              <h2 className="font-serif text-xl font-semibold text-[#144024]">
                 Group Enrolment Requests
               </h2>
               {insuranceData.enrolments.length === 0 ? (
@@ -1035,7 +1035,7 @@ export function AdminDashboardPage() {
                         className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm"
                       >
                         <div>
-                          <p className="font-semibold text-[#16325C]">
+                          <p className="font-semibold text-[#144024]">
                             {String(en['memberName'])} ({String(en['membershipNumber'])})
                           </p>
                           <p className="text-xs text-stone-600">
@@ -1044,7 +1044,7 @@ export function AdminDashboardPage() {
                           </p>
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-semibold text-[#B47B1E]">
+                          <span className="text-xs font-semibold text-[#8F650D]">
                             {String(en['status'])}
                           </span>
                           <button
@@ -1083,7 +1083,7 @@ export function AdminDashboardPage() {
             </div>
 
             <div className="bg-white border border-[#E5DFD3] rounded-2xl p-6 space-y-4">
-              <h2 className="font-serif text-xl font-semibold text-[#16325C]">
+              <h2 className="font-serif text-xl font-semibold text-[#144024]">
                 Submitted Insurance Claims
               </h2>
               {insuranceData.claims.length === 0 ? (
@@ -1097,7 +1097,7 @@ export function AdminDashboardPage() {
                       <div key={id} className="border border-stone-200 rounded-xl p-4 space-y-3">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                           <div>
-                            <p className="font-mono text-sm font-bold text-[#16325C]">
+                            <p className="font-mono text-sm font-bold text-[#144024]">
                               {String(cl['claimReference'])} — {String(cl['claimType'])}
                             </p>
                             <p className="text-xs text-stone-600">
@@ -1143,7 +1143,7 @@ export function AdminDashboardPage() {
                                 key={doc.url}
                                 type="button"
                                 onClick={() => downloadProtectedFile(doc.url, doc.name)}
-                                className="px-2.5 py-1 rounded border border-stone-300 text-xs font-medium text-[#16325C] cursor-pointer"
+                                className="px-2.5 py-1 rounded border border-stone-300 text-xs font-medium text-[#144024] cursor-pointer"
                               >
                                 Document: {doc.name}
                               </button>
@@ -1170,7 +1170,7 @@ export function AdminDashboardPage() {
                               });
                               setNotice('Claim note saved.');
                             }}
-                            className="px-3 py-1.5 rounded-lg bg-[#16325C] text-white text-xs font-semibold cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg bg-[#144024] text-white text-xs font-semibold cursor-pointer"
                           >
                             Update Note
                           </button>
@@ -1187,7 +1187,7 @@ export function AdminDashboardPage() {
         {/* 7. BLOG & NEWS */}
         {tab === 'posts' && (
           <div className="space-y-8">
-            <h1 className="font-serif text-3xl font-semibold text-[#16325C]">
+            <h1 className="font-serif text-3xl font-semibold text-[#144024]">
               News Bulletin & Blog Editor
             </h1>
 
@@ -1220,7 +1220,7 @@ export function AdminDashboardPage() {
               }}
               className="bg-white border border-[#E5DFD3] rounded-2xl p-6 space-y-4"
             >
-              <h2 className="font-serif text-xl font-semibold text-[#16325C]">
+              <h2 className="font-serif text-xl font-semibold text-[#144024]">
                 {postEditor.id ? 'Edit Article' : 'Create New Article'}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1322,7 +1322,7 @@ export function AdminDashboardPage() {
               <div className="flex gap-3">
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-lg bg-[#16325C] text-white text-sm font-semibold cursor-pointer"
+                  className="px-6 py-2.5 rounded-lg bg-[#144024] text-white text-sm font-semibold cursor-pointer"
                 >
                   {postEditor.id ? 'Save Article Changes' : 'Publish Article'}
                 </button>
@@ -1361,7 +1361,7 @@ export function AdminDashboardPage() {
                     className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div>
-                      <p className="font-semibold text-[#16325C]">{String(p['title'])}</p>
+                      <p className="font-semibold text-[#144024]">{String(p['title'])}</p>
                       <p className="text-xs text-stone-500">
                         {String(p['category'])} · {String(p['status'])} · /news/{String(p['slug'])}
                       </p>
@@ -1384,7 +1384,7 @@ export function AdminDashboardPage() {
                             seoDescription: String(p['seoDescription'] || ''),
                           })
                         }
-                        className="text-[#16325C] cursor-pointer"
+                        className="text-[#144024] cursor-pointer"
                       >
                         Edit
                       </button>
@@ -1409,7 +1409,7 @@ export function AdminDashboardPage() {
         {/* 8. MESSAGES */}
         {tab === 'messages' && (
           <div className="space-y-6">
-            <h1 className="font-serif text-3xl font-semibold text-[#16325C]">
+            <h1 className="font-serif text-3xl font-semibold text-[#144024]">
               Contact Form Submissions
             </h1>
             <div className="space-y-4">
@@ -1423,7 +1423,7 @@ export function AdminDashboardPage() {
                   return (
                     <div key={id} className="bg-white border border-[#E5DFD3] rounded-2xl p-6 space-y-2">
                       <div className="flex flex-wrap justify-between gap-2">
-                        <p className="font-semibold text-[#16325C]">
+                        <p className="font-semibold text-[#144024]">
                           {String(msg['subject'])} — {String(msg['name'])}
                         </p>
                         <select
@@ -1458,7 +1458,7 @@ export function AdminDashboardPage() {
         {/* 9. SETTINGS & OUTBOX */}
         {tab === 'settings' && (
           <div className="space-y-8">
-            <h1 className="font-serif text-3xl font-semibold text-[#16325C]">
+            <h1 className="font-serif text-3xl font-semibold text-[#144024]">
               Foundation Settings & Email Outbox
             </h1>
 
@@ -1518,20 +1518,20 @@ export function AdminDashboardPage() {
               </div>
               <button
                 type="submit"
-                className="px-6 py-2.5 rounded-lg bg-[#16325C] text-white text-sm font-semibold cursor-pointer"
+                className="px-6 py-2.5 rounded-lg bg-[#144024] text-white text-sm font-semibold cursor-pointer"
               >
                 Save Settings
               </button>
             </form>
 
             <div className="bg-white border border-[#E5DFD3] rounded-2xl p-6 space-y-3">
-              <h2 className="font-serif text-xl font-semibold text-[#16325C]">
+              <h2 className="font-serif text-xl font-semibold text-[#144024]">
                 Recent Transactional Emails (Outbox)
               </h2>
               <div className="divide-y divide-stone-100 text-xs">
                 {outboxList.map((em) => (
                   <div key={Number(em['id'])} className="py-2.5">
-                    <p className="font-semibold text-[#16325C]">
+                    <p className="font-semibold text-[#144024]">
                       To: {String(em['toEmail'])} · {String(em['subject'])} ({String(em['status'])})
                     </p>
                     <p className="text-stone-600 mt-0.5 line-clamp-2">{String(em['bodyPreview'])}</p>
@@ -1545,7 +1545,7 @@ export function AdminDashboardPage() {
         {/* 10. ADMIN USERS */}
         {tab === 'users' && (
           <div className="space-y-6">
-            <h1 className="font-serif text-3xl font-semibold text-[#16325C]">
+            <h1 className="font-serif text-3xl font-semibold text-[#144024]">
               Admin Users & Roles
             </h1>
             <form
@@ -1600,7 +1600,7 @@ export function AdminDashboardPage() {
               />
               <button
                 type="submit"
-                className="px-4 py-2 rounded-lg bg-[#16325C] text-white text-sm font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-[#144024] text-white text-sm font-semibold cursor-pointer"
               >
                 Add Admin
               </button>
@@ -1612,9 +1612,9 @@ export function AdminDashboardPage() {
                 return (
                   <div key={id} className="py-3 flex items-center justify-between text-sm">
                     <div className="flex items-center gap-3">
-                      <Shield className="w-4 h-4 text-[#B47B1E]" />
+                      <Shield className="w-4 h-4 text-[#8F650D]" />
                       <div>
-                        <p className="font-semibold text-[#16325C]">{String(u['fullName'])}</p>
+                        <p className="font-semibold text-[#144024]">{String(u['fullName'])}</p>
                         <p className="text-xs text-stone-500">
                           {String(u['email'])} · {String(u['role'])}
                         </p>

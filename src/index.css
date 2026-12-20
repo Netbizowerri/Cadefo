@@ -4,23 +4,24 @@
   --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-royal: #16325C;
-  --color-royal-deep: #0F2342;
-  --color-gold: #B47B1E;
-  --color-gold-bright: #C98E2B;
+  --color-royal: #144024;
+  --color-royal-deep: #0B180F;
+  --color-gold: #8F650D;
+  --color-gold-bright: #D4AF37;
   --color-ivory: #FAF8F3;
   --color-stone-border: #E5DFD3;
 }
 
 :root {
-  --cadefo-ivory-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath d='M36 0L72 36L36 72L0 36Z' fill='none' stroke='%2316325C' stroke-opacity='0.065' stroke-width='0.9'/%3E%3Cpath d='M36 0V22M36 50V72M0 36H22M50 36H72' fill='none' stroke='%23B47B1E' stroke-opacity='0.095' stroke-width='0.8' stroke-dasharray='2 3'/%3E%3Ccircle cx='36' cy='36' r='14' fill='none' stroke='%2316325C' stroke-opacity='0.06' stroke-width='0.9'/%3E%3Ccircle cx='0' cy='0' r='14' fill='none' stroke='%2316325C' stroke-opacity='0.06' stroke-width='0.9'/%3E%3Ccircle cx='72' cy='0' r='14' fill='none' stroke='%2316325C' stroke-opacity='0.06' stroke-width='0.9'/%3E%3Ccircle cx='0' cy='72' r='14' fill='none' stroke='%2316325C' stroke-opacity='0.06' stroke-width='0.9'/%3E%3Ccircle cx='72' cy='72' r='14' fill='none' stroke='%2316325C' stroke-opacity='0.06' stroke-width='0.9'/%3E%3Cpath d='M36 27L45 36L36 45L27 36Z' fill='none' stroke='%23B47B1E' stroke-opacity='0.12' stroke-width='0.9'/%3E%3Cpath d='M0 -9L9 0L0 9L-9 0ZM72 -9L81 0L72 9L63 0ZM0 63L9 72L0 81L-9 72ZM72 63L81 72L72 81L63 72Z' fill='none' stroke='%23B47B1E' stroke-opacity='0.12' stroke-width='0.9'/%3E%3Ccircle cx='36' cy='36' r='1.7' fill='%23B47B1E' fill-opacity='0.16'/%3E%3Ccircle cx='0' cy='0' r='1.7' fill='%23B47B1E' fill-opacity='0.16'/%3E%3Ccircle cx='72' cy='0' r='1.7' fill='%23B47B1E' fill-opacity='0.16'/%3E%3Ccircle cx='0' cy='72' r='1.7' fill='%23B47B1E' fill-opacity='0.16'/%3E%3Ccircle cx='72' cy='72' r='1.7' fill='%23B47B1E' fill-opacity='0.16'/%3E%3Ccircle cx='18' cy='18' r='1.2' fill='%2316325C' fill-opacity='0.09'/%3E%3Ccircle cx='54' cy='18' r='1.2' fill='%2316325C' fill-opacity='0.09'/%3E%3Ccircle cx='18' cy='54' r='1.2' fill='%2316325C' fill-opacity='0.09'/%3E%3Ccircle cx='54' cy='54' r='1.2' fill='%2316325C' fill-opacity='0.09'/%3E%3C/svg%3E");
+  /* Subtle interlocking African chevron & cross-diamond motif inspired by the CADEFO logo ring */
+  --cadefo-ivory-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M0 20L20 0L40 20L60 0L80 20' fill='none' stroke='%23B8860B' stroke-opacity='0.095' stroke-width='1.05'/%3E%3Cpath d='M0 60L20 40L40 60L60 40L80 60' fill='none' stroke='%23B8860B' stroke-opacity='0.095' stroke-width='1.05'/%3E%3Cpath d='M0 32L20 12L40 32L60 12L80 32' fill='none' stroke='%23144024' stroke-opacity='0.055' stroke-width='0.85'/%3E%3Cpath d='M0 72L20 52L40 72L60 52L80 72' fill='none' stroke='%23144024' stroke-opacity='0.055' stroke-width='0.85'/%3E%3Cpath d='M40 30L46 40L40 50L34 40Z' fill='none' stroke='%23B8860B' stroke-opacity='0.12' stroke-width='0.9'/%3E%3Ccircle cx='20' cy='20' r='1.6' fill='%23144024' fill-opacity='0.08'/%3E%3Ccircle cx='60' cy='20' r='1.6' fill='%23144024' fill-opacity='0.08'/%3E%3Ccircle cx='20' cy='60' r='1.6' fill='%23144024' fill-opacity='0.08'/%3E%3Ccircle cx='60' cy='60' r='1.6' fill='%23144024' fill-opacity='0.08'/%3E%3Ccircle cx='40' cy='40' r='1.5' fill='%23B8860B' fill-opacity='0.18'/%3E%3C/svg%3E");
 }
 
 @layer base {
   html {
     background-color: #FAF8F3;
     background-image: var(--cadefo-ivory-pattern);
-    background-size: 72px 72px;
+    background-size: 80px 80px;
     color: #1C1917;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
@@ -36,7 +37,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #B47B1E;
+    outline: 2px solid #8F650D;
     outline-offset: 2px;
   }
 }
@@ -44,7 +45,21 @@
 .bg-\[\#FAF8F3\] {
   background-color: #FAF8F3;
   background-image: var(--cadefo-ivory-pattern);
-  background-size: 72px 72px;
+  background-size: 80px 80px;
+}
+
+/* Subtle refined covenant ribbon echoing the rainbow arc band across CADEFO's official banners */
+.covenant-ribbon {
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    #144024 0%,
+    #1B6B3A 20%,
+    #1D4ED8 45%,
+    #B45309 70%,
+    #D4AF37 88%,
+    #E5C158 100%
+  );
 }
 
 .tabular-nums {

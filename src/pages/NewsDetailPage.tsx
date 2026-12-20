@@ -54,8 +54,8 @@ export function NewsDetailPage() {
   if (!post) {
     return (
       <section className="py-20 text-center px-4">
-        <h1 className="font-serif text-3xl font-semibold text-[#16325C]">Article Not Found</h1>
-        <Link to="/news" className="mt-4 inline-block text-sm font-semibold text-[#B47B1E]">
+        <h1 className="font-serif text-3xl font-semibold text-[#144024]">Article Not Found</h1>
+        <Link to="/news" className="mt-4 inline-block text-sm font-semibold text-[#8F650D]">
           Back to News Bulletin
         </Link>
       </section>
@@ -70,7 +70,7 @@ export function NewsDetailPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <Link
           to="/news"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#16325C] hover:text-[#B47B1E] mb-6"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#144024] hover:text-[#8F650D] mb-6"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           Back to News Bulletin & Blogs
@@ -86,14 +86,14 @@ export function NewsDetailPage() {
           />
           <div className="p-6 sm:p-10">
             <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500">
-              <span className="font-semibold text-[#B47B1E]">{post.category}</span>
+              <span className="font-semibold text-[#8F650D]">{post.category}</span>
               <span aria-hidden="true">·</span>
               <span>By {post.author}</span>
               <span aria-hidden="true">·</span>
               <time>{formatDate(post.publishedAt)}</time>
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#16325C] mt-3 leading-tight">
+            <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#144024] mt-3 leading-tight">
               {post.title}
             </h1>
 
@@ -140,7 +140,7 @@ export function NewsDetailPage() {
                   setCopied(true);
                   setTimeout(() => setCopied(false), 1800);
                 }}
-                className="px-3.5 py-1.5 rounded-lg border border-stone-300 text-xs font-semibold text-[#16325C] inline-flex items-center gap-1 cursor-pointer"
+                className="px-3.5 py-1.5 rounded-lg border border-stone-300 text-xs font-semibold text-[#144024] inline-flex items-center gap-1 cursor-pointer"
               >
                 <Copy className="w-3.5 h-3.5" aria-hidden="true" />
                 {copied ? 'Link Copied' : 'Copy Link'}
@@ -151,7 +151,7 @@ export function NewsDetailPage() {
 
         {related.length > 0 && (
           <div className="mt-12">
-            <h2 className="font-serif text-2xl font-semibold text-[#16325C] mb-6">
+            <h2 className="font-serif text-2xl font-semibold text-[#144024] mb-6">
               Related Stories
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -159,10 +159,10 @@ export function NewsDetailPage() {
                 <Link
                   key={r.id}
                   to={`/news/${r.slug}`}
-                  className="bg-white border border-[#E5DFD3] rounded-2xl p-5 hover:border-[#B47B1E] transition-colors"
+                  className="bg-white border border-[#E5DFD3] rounded-2xl p-5 hover:border-[#8F650D] transition-colors"
                 >
-                  <p className="text-xs font-semibold text-[#B47B1E]">{r.category}</p>
-                  <h3 className="font-serif text-lg font-semibold text-[#16325C] mt-1.5">
+                  <p className="text-xs font-semibold text-[#8F650D]">{r.category}</p>
+                  <h3 className="font-serif text-lg font-semibold text-[#144024] mt-1.5">
                     {r.title}
                   </h3>
                   <p className="text-xs text-stone-500 mt-2">{formatDate(r.publishedAt)}</p>

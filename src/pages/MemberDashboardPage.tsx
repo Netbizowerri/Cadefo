@@ -280,7 +280,7 @@ export function MemberDashboardPage() {
         <div className="bg-white border border-[#E5DFD3] rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
             <div className="flex flex-wrap items-center gap-3 text-xs text-stone-500">
-              <span className="font-semibold uppercase tracking-widest text-[#B47B1E]">
+              <span className="font-semibold uppercase tracking-widest text-[#8F650D]">
                 World Christian Business Club
               </span>
               <span aria-hidden="true">·</span>
@@ -292,12 +292,12 @@ export function MemberDashboardPage() {
                 Status: {member.status.toUpperCase()}
               </span>
             </div>
-            <h1 className="font-serif text-3xl font-semibold text-[#16325C] mt-1">
+            <h1 className="font-serif text-3xl font-semibold text-[#144024] mt-1">
               {member.fullName}
             </h1>
             <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-stone-600">
               <div className="inline-flex items-center gap-2 bg-[#FAF8F3] border border-[#E5DFD3] rounded-lg px-3 py-1.5">
-                <span className="font-mono font-bold text-[#16325C]">
+                <span className="font-mono font-bold text-[#144024]">
                   {member.membershipNumber}
                 </span>
                 <button
@@ -307,7 +307,7 @@ export function MemberDashboardPage() {
                     setCopiedId(true);
                     setTimeout(() => setCopiedId(false), 1800);
                   }}
-                  className="text-xs font-semibold text-[#B47B1E] inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-semibold text-[#8F650D] inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Copy className="w-3.5 h-3.5" aria-hidden="true" />
                   {copiedId ? 'Copied' : 'Copy'}
@@ -321,7 +321,7 @@ export function MemberDashboardPage() {
           <div className="flex flex-wrap items-center gap-3">
             <a
               href={ebookDownloadUrl}
-              className="px-4 py-2.5 rounded-lg bg-[#B47B1E] hover:bg-[#9C6816] text-white text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap"
+              className="px-4 py-2.5 rounded-lg bg-[#8F650D] hover:bg-[#755108] text-white text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
               Download E-Book
@@ -330,7 +330,7 @@ export function MemberDashboardPage() {
               <button
                 type="button"
                 onClick={handleRenew}
-                className="px-4 py-2.5 rounded-lg bg-[#16325C] hover:bg-[#0F2342] text-white text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+                className="px-4 py-2.5 rounded-lg bg-[#144024] hover:bg-[#0B180F] text-white text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
               >
                 <RefreshCw className="w-4 h-4" aria-hidden="true" />
                 Renew ({formatNaira(summary.annualFeeKobo)})
@@ -351,9 +351,9 @@ export function MemberDashboardPage() {
         </div>
 
         {renewCheckout && (
-          <div className="bg-white border border-[#B47B1E] rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="bg-white border border-[#8F650D] rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <h2 className="font-serif text-xl font-semibold text-[#16325C]">
+              <h2 className="font-serif text-xl font-semibold text-[#144024]">
                 Complete Annual Renewal ({formatNaira(renewCheckout.amountKobo)})
               </h2>
               <p className="text-xs text-stone-600 font-mono mt-1">
@@ -363,7 +363,7 @@ export function MemberDashboardPage() {
             <button
               type="button"
               onClick={confirmRenewPayment}
-              className="px-5 py-2.5 rounded-lg bg-[#16325C] text-white text-sm font-semibold cursor-pointer"
+              className="px-5 py-2.5 rounded-lg bg-[#144024] text-white text-sm font-semibold cursor-pointer"
             >
               Confirm Renewal Payment
             </button>
@@ -376,7 +376,7 @@ export function MemberDashboardPage() {
             <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
               Membership Fee Due
             </p>
-            <p className="font-mono text-3xl font-bold text-[#16325C] mt-2 tabular-nums">
+            <p className="font-mono text-3xl font-bold text-[#144024] mt-2 tabular-nums">
               {formatNaira(summary.feeDueKobo)}
             </p>
             <p className="text-xs text-stone-500 mt-1">
@@ -396,7 +396,7 @@ export function MemberDashboardPage() {
             <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
               Other Payments Paid
             </p>
-            <p className="font-mono text-3xl font-bold text-[#16325C] mt-2 tabular-nums">
+            <p className="font-mono text-3xl font-bold text-[#144024] mt-2 tabular-nums">
               {formatNaira(summary.otherPaidKobo)}
             </p>
             <p className="text-xs text-stone-500 mt-1">Levies & foundation contributions</p>
@@ -406,7 +406,7 @@ export function MemberDashboardPage() {
         {/* Payments History & Insurance Quick Access */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-8 bg-white border border-[#E5DFD3] rounded-2xl p-6">
-            <h2 className="font-serif text-xl font-semibold text-[#16325C] mb-4">
+            <h2 className="font-serif text-xl font-semibold text-[#144024] mb-4">
               Payments History
             </h2>
             <div className="overflow-x-auto">
@@ -435,7 +435,7 @@ export function MemberDashboardPage() {
                           {formatDate(p.paidAt || p.createdAt)}
                         </td>
                         <td className="py-3 pr-4 font-medium text-stone-800">{p.description}</td>
-                        <td className="py-3 pr-4 text-right font-mono tabular-nums text-[#16325C]">
+                        <td className="py-3 pr-4 text-right font-mono tabular-nums text-[#144024]">
                           {formatNaira(p.amountKobo)}
                         </td>
                         <td className="py-3 pr-4 font-mono text-xs text-stone-500">
@@ -455,7 +455,7 @@ export function MemberDashboardPage() {
                             <button
                               type="button"
                               onClick={() => openReceipt(p.id)}
-                              className="text-xs font-semibold text-[#16325C] hover:text-[#B47B1E] inline-flex items-center gap-1 cursor-pointer"
+                              className="text-xs font-semibold text-[#144024] hover:text-[#8F650D] inline-flex items-center gap-1 cursor-pointer"
                             >
                               <FileText className="w-3.5 h-3.5" aria-hidden="true" />
                               Receipt
@@ -472,11 +472,11 @@ export function MemberDashboardPage() {
 
           <div className="lg:col-span-4 bg-white border border-[#E5DFD3] rounded-2xl p-6 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#B47B1E]">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#8F650D]">
                 <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                 <span>Members’ Life Insurance Group</span>
               </div>
-              <h2 className="font-serif text-xl font-semibold text-[#16325C] mt-2">
+              <h2 className="font-serif text-xl font-semibold text-[#144024] mt-2">
                 Welfare Protection Status
               </h2>
               <p className="mt-2 text-sm text-stone-600">
@@ -491,7 +491,7 @@ export function MemberDashboardPage() {
             <div className="mt-6 space-y-2.5">
               <Link
                 to="/insurance"
-                className="block w-full text-center px-4 py-2.5 rounded-lg bg-[#16325C] hover:bg-[#0F2342] text-white text-sm font-semibold"
+                className="block w-full text-center px-4 py-2.5 rounded-lg bg-[#144024] hover:bg-[#0B180F] text-white text-sm font-semibold"
               >
                 {insurance.membership ? 'Manage Insurance & File Claim' : 'Join Insurance Group'}
               </Link>
@@ -503,10 +503,10 @@ export function MemberDashboardPage() {
         <div className="bg-white border border-[#E5DFD3] rounded-2xl p-6 sm:p-8 space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#B47B1E]">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#8F650D]">
                 20% Direct Referral Program
               </p>
-              <h2 className="font-serif text-2xl font-semibold text-[#16325C] mt-1">
+              <h2 className="font-serif text-2xl font-semibold text-[#144024] mt-1">
                 People You Introduced & Rewards Ledger
               </h2>
             </div>
@@ -521,7 +521,7 @@ export function MemberDashboardPage() {
                   setCopiedLink(true);
                   setTimeout(() => setCopiedLink(false), 1800);
                 }}
-                className="px-3 py-1.5 rounded-md bg-[#16325C] text-white text-xs font-semibold cursor-pointer whitespace-nowrap"
+                className="px-3 py-1.5 rounded-md bg-[#144024] text-white text-xs font-semibold cursor-pointer whitespace-nowrap"
               >
                 {copiedLink ? 'Copied Link' : 'Copy Referral Link'}
               </button>
@@ -537,7 +537,7 @@ export function MemberDashboardPage() {
             </div>
             <div className="bg-[#FAF8F3] border border-[#E5DFD3] rounded-xl p-4">
               <p className="text-xs text-stone-500">Activated (Ready for Payout)</p>
-              <p className="font-mono text-xl font-bold text-[#16325C] mt-1 tabular-nums">
+              <p className="font-mono text-xl font-bold text-[#144024] mt-1 tabular-nums">
                 {formatNaira(referrals.totals.activatedKobo)}
               </p>
             </div>
@@ -601,8 +601,8 @@ export function MemberDashboardPage() {
             className="lg:col-span-8 bg-white border border-[#E5DFD3] rounded-2xl p-6 space-y-4"
           >
             <div className="flex items-center gap-2">
-              <UserCheck className="w-5 h-5 text-[#B47B1E]" aria-hidden="true" />
-              <h2 className="font-serif text-xl font-semibold text-[#16325C]">
+              <UserCheck className="w-5 h-5 text-[#8F650D]" aria-hidden="true" />
+              <h2 className="font-serif text-xl font-semibold text-[#144024]">
                 Edit Profile & Bank Payout Details
               </h2>
             </div>
@@ -666,7 +666,7 @@ export function MemberDashboardPage() {
             </div>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-lg bg-[#16325C] hover:bg-[#0F2342] text-white text-sm font-semibold cursor-pointer"
+              className="px-5 py-2.5 rounded-lg bg-[#144024] hover:bg-[#0B180F] text-white text-sm font-semibold cursor-pointer"
             >
               Save Profile Changes
             </button>
@@ -676,8 +676,8 @@ export function MemberDashboardPage() {
             onSubmit={handleChangePassword}
             className="lg:col-span-4 bg-white border border-[#E5DFD3] rounded-2xl p-6 space-y-4"
           >
-            <h2 className="font-serif text-xl font-semibold text-[#16325C]">Change Password</h2>
-            {pwMsg && <p className="text-xs font-semibold text-[#16325C]">{pwMsg}</p>}
+            <h2 className="font-serif text-xl font-semibold text-[#144024]">Change Password</h2>
+            {pwMsg && <p className="text-xs font-semibold text-[#144024]">{pwMsg}</p>}
             <input
               type="password"
               required
@@ -699,7 +699,7 @@ export function MemberDashboardPage() {
             />
             <button
               type="submit"
-              className="w-full py-2.5 rounded-lg border border-[#16325C] text-[#16325C] hover:bg-[#16325C]/5 text-sm font-semibold cursor-pointer"
+              className="w-full py-2.5 rounded-lg border border-[#144024] text-[#144024] hover:bg-[#144024]/5 text-sm font-semibold cursor-pointer"
             >
               Update Password
             </button>
@@ -713,10 +713,10 @@ export function MemberDashboardPage() {
           <div className="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 border border-[#E5DFD3] space-y-4">
             <div className="flex items-center justify-between border-b border-stone-200 pb-3">
               <div>
-                <p className="text-xs uppercase tracking-widest text-[#B47B1E] font-semibold">
+                <p className="text-xs uppercase tracking-widest text-[#8F650D] font-semibold">
                   CADEFO Official Receipt
                 </p>
-                <p className="font-mono text-sm font-bold text-[#16325C]">
+                <p className="font-mono text-sm font-bold text-[#144024]">
                   {receiptModal.receiptNumber}
                 </p>
               </div>
@@ -735,7 +735,7 @@ export function MemberDashboardPage() {
               </div>
               <div className="flex justify-between">
                 <dt className="text-stone-500">Membership ID</dt>
-                <dd className="font-mono font-semibold text-[#16325C]">
+                <dd className="font-mono font-semibold text-[#144024]">
                   {receiptModal.membershipNumber}
                 </dd>
               </div>
@@ -761,7 +761,7 @@ export function MemberDashboardPage() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="w-full py-2.5 rounded-lg bg-[#16325C] text-white text-sm font-semibold cursor-pointer"
+              className="w-full py-2.5 rounded-lg bg-[#144024] text-white text-sm font-semibold cursor-pointer"
             >
               Print / Save PDF Receipt
             </button>

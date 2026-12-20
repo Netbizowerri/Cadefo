@@ -12,10 +12,10 @@ export function PrivacyPolicyPage() {
   return (
     <section className="py-14 lg:py-20 bg-[#FAF8F3]">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 bg-white border border-[#E5DFD3] rounded-2xl p-8 sm:p-10 space-y-6">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#B47B1E]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#8F650D]">
           Data Protection & Privacy
         </p>
-        <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#16325C]">
+        <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#144024]">
           CADEFO Privacy Policy
         </h1>
         <p className="text-sm text-stone-700 leading-relaxed">
@@ -25,7 +25,7 @@ export function PrivacyPolicyPage() {
           process verified payments, deliver your E-Book, manage referral payouts, review chaplain
           applications, and process Members’ Life Insurance Group claims.
         </p>
-        <h2 className="font-serif text-xl font-semibold text-[#16325C]">
+        <h2 className="font-serif text-xl font-semibold text-[#144024]">
           1. Uploaded Documents & Security
         </h2>
         <p className="text-sm text-stone-700 leading-relaxed">
@@ -33,7 +33,7 @@ export function PrivacyPolicyPage() {
           public web directory and are accessible only to authorised CADEFO reviewers and the
           submitting member.
         </p>
-        <h2 className="font-serif text-xl font-semibold text-[#16325C]">
+        <h2 className="font-serif text-xl font-semibold text-[#144024]">
           2. Payments & Credentials
         </h2>
         <p className="text-sm text-stone-700 leading-relaxed">
@@ -41,7 +41,7 @@ export function PrivacyPolicyPage() {
           stores raw card numbers. Passwords are salted and hashed prior to storage.
         </p>
         <div className="pt-4 border-t border-[#E5DFD3]">
-          <Link to="/contact" className="text-sm font-semibold text-[#16325C] hover:text-[#B47B1E]">
+          <Link to="/contact" className="text-sm font-semibold text-[#144024] hover:text-[#8F650D]">
             Contact our Data Protection Desk
           </Link>
         </div>
@@ -61,10 +61,10 @@ export function TermsPage() {
   return (
     <section className="py-14 lg:py-20 bg-[#FAF8F3]">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 bg-white border border-[#E5DFD3] rounded-2xl p-8 sm:p-10 space-y-6">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#B47B1E]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#8F650D]">
           World Christian Business Club
         </p>
-        <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#16325C]">
+        <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#144024]">
           Membership Terms & Conditions
         </h1>
         <p className="text-sm text-stone-700 leading-relaxed">
@@ -93,15 +93,15 @@ export function NotFoundPage() {
   usePageMeta('Page Not Found — CADEFO', 'The requested page could not be found on CADEFO.');
   return (
     <section className="py-24 bg-[#FAF8F3] text-center px-4">
-      <p className="font-mono text-sm font-semibold text-[#B47B1E]">404</p>
-      <h1 className="font-serif text-4xl font-semibold text-[#16325C] mt-2">Page Not Found</h1>
+      <p className="font-mono text-sm font-semibold text-[#8F650D]">404</p>
+      <h1 className="font-serif text-4xl font-semibold text-[#144024] mt-2">Page Not Found</h1>
       <p className="mt-3 text-stone-600 max-w-md mx-auto text-sm sm:text-base">
         The page you requested may have moved or does not exist.
       </p>
       <div className="mt-8">
         <Link
           to="/"
-          className="px-6 py-3 rounded-lg bg-[#16325C] text-white font-semibold text-sm hover:bg-[#0F2342]"
+          className="px-6 py-3 rounded-lg bg-[#144024] text-white font-semibold text-sm hover:bg-[#0B180F]"
         >
           Return to CADEFO Home
         </Link>

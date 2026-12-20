@@ -52,10 +52,10 @@ export function ContactPage() {
     <section className="py-14 lg:py-20 bg-[#FAF8F3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-12">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#B47B1E] mb-2">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#8F650D] mb-2">
             Contact CADEFO
           </p>
-          <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#16325C]">
+          <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#144024]">
             Speak With Our Secretariat
           </h1>
           <p className="mt-4 text-base text-stone-700 leading-relaxed">
@@ -70,7 +70,7 @@ export function ContactPage() {
               <div className="py-8 flex items-start gap-3">
                 <CheckCircle2 className="w-6 h-6 text-emerald-700 shrink-0 mt-0.5" />
                 <div>
-                  <h2 className="font-serif text-2xl font-semibold text-[#16325C]">
+                  <h2 className="font-serif text-2xl font-semibold text-[#144024]">
                     Message Received
                   </h2>
                   <p className="mt-2 text-stone-600 text-sm sm:text-base">
@@ -80,7 +80,7 @@ export function ContactPage() {
                   <button
                     type="button"
                     onClick={() => setSent(false)}
-                    className="mt-5 px-4 py-2 rounded-lg border border-[#16325C] text-[#16325C] text-sm font-semibold cursor-pointer"
+                    className="mt-5 px-4 py-2 rounded-lg border border-[#144024] text-[#144024] text-sm font-semibold cursor-pointer"
                   >
                     Send Another Message
                   </button>
@@ -182,7 +182,7 @@ export function ContactPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-3 rounded-lg bg-[#16325C] hover:bg-[#0F2342] text-white font-semibold text-sm disabled:opacity-60 cursor-pointer"
+                  className="px-6 py-3 rounded-lg bg-[#144024] hover:bg-[#0B180F] text-white font-semibold text-sm disabled:opacity-60 cursor-pointer"
                 >
                   {submitting ? 'Sending Message...' : 'Send Message'}
                 </button>
@@ -192,24 +192,24 @@ export function ContactPage() {
 
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-white border border-[#E5DFD3] rounded-2xl p-6 sm:p-8 space-y-5">
-              <h2 className="font-serif text-2xl font-semibold text-[#16325C]">
+              <h2 className="font-serif text-2xl font-semibold text-[#144024]">
                 Office Details
               </h2>
 
               <div className="space-y-4 text-sm text-stone-700">
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#B47B1E] shrink-0 mt-0.5" aria-hidden="true" />
+                  <MapPin className="w-5 h-5 text-[#8F650D] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{publicConfig.contactAddress}</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Phone className="w-5 h-5 text-[#B47B1E] shrink-0" aria-hidden="true" />
-                  <a href={`tel:${publicConfig.contactPhone}`} className="hover:text-[#16325C]">
+                  <Phone className="w-5 h-5 text-[#8F650D] shrink-0" aria-hidden="true" />
+                  <a href={`tel:${publicConfig.contactPhone}`} className="hover:text-[#144024]">
                     {publicConfig.contactPhone}
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Mail className="w-5 h-5 text-[#B47B1E] shrink-0" aria-hidden="true" />
-                  <a href={`mailto:${publicConfig.contactEmail}`} className="hover:text-[#16325C]">
+                  <Mail className="w-5 h-5 text-[#8F650D] shrink-0" aria-hidden="true" />
+                  <a href={`mailto:${publicConfig.contactEmail}`} className="hover:text-[#144024]">
                     {publicConfig.contactEmail}
                   </a>
                 </div>

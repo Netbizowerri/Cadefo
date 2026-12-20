@@ -172,11 +172,11 @@ export function InsurancePage() {
       <section className="bg-white border-b border-[#E5DFD3] py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#B47B1E] mb-3">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#8F650D] mb-3">
               <ShieldCheck className="w-4 h-4" aria-hidden="true" />
               <span>CADEFO Members’ Life Insurance Group</span>
             </div>
-            <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#16325C]">
+            <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#144024]">
               Mutual Family Protection for Business Club Members
             </h1>
             <p className="mt-4 text-base sm:text-lg text-stone-700 leading-relaxed">
@@ -186,13 +186,13 @@ export function InsurancePage() {
             </p>
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
               <div className="bg-[#FAF8F3] border border-[#E5DFD3] rounded-xl p-4">
-                <p className="font-semibold text-[#16325C]">Eligibility</p>
+                <p className="font-semibold text-[#144024]">Eligibility</p>
                 <p className="text-stone-600 mt-1">
                   Open exclusively to active, paid-up members of the World Christian Business Club.
                 </p>
               </div>
               <div className="bg-[#FAF8F3] border border-[#E5DFD3] rounded-xl p-4">
-                <p className="font-semibold text-[#16325C]">How Claims Work</p>
+                <p className="font-semibold text-[#144024]">How Claims Work</p>
                 <p className="text-stone-600 mt-1">
                   Submit incident details and supporting PDF/image documentation online and track
                   status updates in real time.
@@ -216,7 +216,7 @@ export function InsurancePage() {
       {insuranceNews.length > 0 && (
         <section className="py-12 bg-[#FAF8F3] border-b border-[#E5DFD3]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="font-serif text-2xl font-semibold text-[#16325C] mb-6">
+            <h2 className="font-serif text-2xl font-semibold text-[#144024] mb-6">
               Insurance News & Guidelines
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -224,10 +224,10 @@ export function InsurancePage() {
                 <Link
                   key={item.id}
                   to={`/news/${item.slug}`}
-                  className="bg-white border border-[#E5DFD3] rounded-2xl p-6 hover:border-[#B47B1E] transition-colors"
+                  className="bg-white border border-[#E5DFD3] rounded-2xl p-6 hover:border-[#8F650D] transition-colors"
                 >
                   <p className="text-xs text-stone-500">{formatDate(item.publishedAt)}</p>
-                  <h3 className="font-serif text-lg font-semibold text-[#16325C] mt-1.5">
+                  <h3 className="font-serif text-lg font-semibold text-[#144024] mt-1.5">
                     {item.title}
                   </h3>
                   <p className="text-sm text-stone-600 mt-2 line-clamp-2">{item.excerpt}</p>
@@ -243,10 +243,10 @@ export function InsurancePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {!memberToken || !memberState ? (
             <div className="max-w-2xl mx-auto bg-white border border-[#E5DFD3] rounded-2xl p-8 sm:p-10 text-center">
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#16325C]/10 text-[#16325C] mb-4">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#144024]/10 text-[#144024] mb-4">
                 <Lock className="w-6 h-6" aria-hidden="true" />
               </div>
-              <h2 className="font-serif text-2xl font-semibold text-[#16325C]">
+              <h2 className="font-serif text-2xl font-semibold text-[#144024]">
                 Members-Only Enrolment & Claims Portal
               </h2>
               <p className="mt-3 text-sm sm:text-base text-stone-600">
@@ -257,13 +257,13 @@ export function InsurancePage() {
               <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">
                 <Link
                   to="/business-club/login"
-                  className="px-6 py-3 rounded-lg bg-[#16325C] text-white font-semibold text-sm"
+                  className="px-6 py-3 rounded-lg bg-[#144024] text-white font-semibold text-sm"
                 >
                   Member Login
                 </Link>
                 <Link
                   to="/business-club/join"
-                  className="px-6 py-3 rounded-lg bg-[#B47B1E] text-white font-semibold text-sm"
+                  className="px-6 py-3 rounded-lg bg-[#8F650D] text-white font-semibold text-sm"
                 >
                   Join the Business Club
                 </Link>
@@ -278,11 +278,11 @@ export function InsurancePage() {
                   className="bg-white border border-[#E5DFD3] rounded-2xl p-6 sm:p-8 space-y-4"
                 >
                   <div className="flex items-center justify-between">
-                    <h2 className="font-serif text-2xl font-semibold text-[#16325C]">
+                    <h2 className="font-serif text-2xl font-semibold text-[#144024]">
                       Join the Insurance Group
                     </h2>
                     {memberState.insurance.membership && (
-                      <span className="text-xs font-semibold text-[#B47B1E]">
+                      <span className="text-xs font-semibold text-[#8F650D]">
                         Status: {memberState.insurance.membership.status}
                       </span>
                     )}
@@ -290,7 +290,7 @@ export function InsurancePage() {
 
                   <div className="bg-[#FAF8F3] border border-[#E5DFD3] rounded-lg px-4 py-2.5 text-sm">
                     <span className="text-stone-500">Membership Number: </span>
-                    <span className="font-mono font-bold text-[#16325C]">
+                    <span className="font-mono font-bold text-[#144024]">
                       {memberState.member.membershipNumber}
                     </span>
                   </div>
@@ -368,7 +368,7 @@ export function InsurancePage() {
                   </label>
                   <button
                     type="submit"
-                    className="w-full py-3 rounded-lg bg-[#16325C] hover:bg-[#0F2342] text-white font-semibold text-sm cursor-pointer"
+                    className="w-full py-3 rounded-lg bg-[#144024] hover:bg-[#0B180F] text-white font-semibold text-sm cursor-pointer"
                   >
                     {memberState.insurance.membership ? 'Update Enrolment' : 'Submit Enrolment'}
                   </button>
@@ -379,12 +379,12 @@ export function InsurancePage() {
                   onSubmit={handleSubmitClaim}
                   className="bg-white border border-[#E5DFD3] rounded-2xl p-6 sm:p-8 space-y-4"
                 >
-                  <h2 className="font-serif text-2xl font-semibold text-[#16325C]">
+                  <h2 className="font-serif text-2xl font-semibold text-[#144024]">
                     Submit an Insurance Claim
                   </h2>
                   <div className="bg-[#FAF8F3] border border-[#E5DFD3] rounded-lg px-4 py-2.5 text-sm">
                     <span className="text-stone-500">Filing under ID: </span>
-                    <span className="font-mono font-bold text-[#16325C]">
+                    <span className="font-mono font-bold text-[#144024]">
                       {memberState.member.membershipNumber}
                     </span>
                   </div>
@@ -489,7 +489,7 @@ export function InsurancePage() {
                   </div>
 
                   <label className="flex items-center gap-3 px-4 py-3 rounded-lg border border-dashed border-stone-300 bg-[#FAF8F3] cursor-pointer">
-                    <FileUp className="w-5 h-5 text-[#16325C]" aria-hidden="true" />
+                    <FileUp className="w-5 h-5 text-[#144024]" aria-hidden="true" />
                     <span className="text-xs text-stone-700">
                       {claimFiles.length > 0
                         ? `${claimFiles.length} document(s) attached`
@@ -507,7 +507,7 @@ export function InsurancePage() {
                   <button
                     type="submit"
                     disabled={submittingClaim}
-                    className="w-full py-3 rounded-lg bg-[#B47B1E] hover:bg-[#9C6816] text-white font-semibold text-sm cursor-pointer disabled:opacity-60"
+                    className="w-full py-3 rounded-lg bg-[#8F650D] hover:bg-[#755108] text-white font-semibold text-sm cursor-pointer disabled:opacity-60"
                   >
                     {submittingClaim ? 'Submitting Claim...' : 'Submit Claim'}
                   </button>
@@ -516,7 +516,7 @@ export function InsurancePage() {
 
               {/* My Claims History */}
               <div className="bg-white border border-[#E5DFD3] rounded-2xl p-6 sm:p-8">
-                <h2 className="font-serif text-2xl font-semibold text-[#16325C] mb-4">My Claims</h2>
+                <h2 className="font-serif text-2xl font-semibold text-[#144024] mb-4">My Claims</h2>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm text-left">
                     <thead>
@@ -539,13 +539,13 @@ export function InsurancePage() {
                       ) : (
                         memberState.insurance.claims.map((c) => (
                           <tr key={c.id}>
-                            <td className="py-3 pr-4 font-mono font-semibold text-[#16325C]">
+                            <td className="py-3 pr-4 font-mono font-semibold text-[#144024]">
                               {c.claimReference}
                             </td>
                             <td className="py-3 pr-4">{c.claimType}</td>
                             <td className="py-3 pr-4">{c.affectedMemberName}</td>
                             <td className="py-3 pr-4">{c.incidentDate}</td>
-                            <td className="py-3 pr-4 font-semibold text-[#B47B1E]">{c.status}</td>
+                            <td className="py-3 pr-4 font-semibold text-[#8F650D]">{c.status}</td>
                             <td className="py-3 text-stone-600">{c.notes || '—'}</td>
                           </tr>
                         ))

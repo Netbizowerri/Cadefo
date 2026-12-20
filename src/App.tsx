@@ -72,7 +72,7 @@ class AppErrorBoundary extends Component<
       return (
         <div className="min-h-screen bg-[#FAF8F3] flex items-center justify-center p-6 text-center">
           <div className="max-w-md bg-white border border-[#E5DFD3] rounded-2xl p-8">
-            <h1 className="font-serif text-2xl font-semibold text-[#16325C]">
+            <h1 className="font-serif text-2xl font-semibold text-[#144024]">
               Something Went Wrong
             </h1>
             <p className="mt-2 text-sm text-stone-600">
@@ -81,7 +81,7 @@ class AppErrorBoundary extends Component<
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-5 px-5 py-2.5 rounded-lg bg-[#16325C] text-white text-sm font-semibold cursor-pointer"
+              className="mt-5 px-5 py-2.5 rounded-lg bg-[#144024] text-white text-sm font-semibold cursor-pointer"
             >
               Reload Page
             </button>

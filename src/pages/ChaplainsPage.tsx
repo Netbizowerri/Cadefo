@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { CheckCircle2, FileUp, HeartHandshake } from 'lucide-react';
-import { MediaFrame } from '../components/MediaFrame.tsx';
+import { BannerPreview } from '../components/MediaFrame.tsx';
+import { BANNER_CHAPLAINCY } from '../lib/brandAssets.ts';
 import { usePageMeta } from '../lib/format.ts';
 
 export function ChaplainsPage() {
   usePageMeta(
-    'CADEFO Chaplains — Ministry & Application',
-    'Learn about CADEFO Chaplaincy and submit your online application with ministerial references and CV.',
+    'CADEFO Chaplains — We Care (Matthew 25:35–36)',
+    'Training, Ordination & Specialization. Serve in Church without borders across Schools, Prisons, Inter-denominational Chapels, Sports, Security, and Rescue.',
   );
 
   const [form, setForm] = useState({
@@ -70,71 +71,78 @@ export function ChaplainsPage() {
 
   return (
     <div>
-      <section className="bg-white border-b border-[#E5DFD3] py-14 lg:py-20">
+      <section className="bg-[#0B180F] text-white border-b border-[#144024] py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#B47B1E] mb-3">
+          <div className="lg:col-span-6">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#E5C158] mb-3">
               <HeartHandshake className="w-4 h-4" aria-hidden="true" />
-              <span>CADEFO Chaplaincy Corps</span>
+              <span>CADEFO Chaplaincy · We Care (Matthew 25:35–36)</span>
             </div>
-            <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#16325C]">
-              CADEFO Chaplains
+            <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-white">
+              Welcome to CADEFO Chaplaincy
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-stone-700 leading-relaxed">
-              CADEFO Chaplains extend compassionate pastoral presence beyond church walls—serving
-              in hospitals, corporate workplaces, correctional facilities, educational campuses, and
-              community crisis response across Africa.
+            <p className="mt-4 text-sm sm:text-base font-semibold tracking-wider text-[#E5C158] uppercase">
+              Training · Ordination · Specialization
+            </p>
+            <p className="mt-4 text-base text-stone-200 leading-relaxed">
+              For CADEFO members—ministers and non-ministers alike—called to serve in Church
+              without borders across <strong className="text-white">Schools</strong>,{' '}
+              <strong className="text-white">Prisons</strong>,{' '}
+              <strong className="text-white">Inter-denominational Chapels</strong>,{' '}
+              <strong className="text-white">Sports</strong>,{' '}
+              <strong className="text-white">Security</strong>, and{' '}
+              <strong className="text-white">Rescue</strong>.
             </p>
 
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="bg-[#FAF8F3] border border-[#E5DFD3] rounded-xl p-4">
-                <p className="font-mono text-xs font-semibold text-[#B47B1E]">Step 01</p>
-                <p className="font-serif text-base font-semibold text-[#16325C] mt-1">
-                  Church Accountability
+              <div className="bg-white/5 border border-[#D4AF37]/30 rounded-xl p-4">
+                <p className="font-mono text-xs font-semibold text-[#E5C158]">Step 01</p>
+                <p className="font-serif text-base font-semibold text-white mt-1">
+                  Training
                 </p>
-                <p className="text-xs text-stone-600 mt-1">
-                  Active local church standing and credible ministerial reference.
-                </p>
-              </div>
-              <div className="bg-[#FAF8F3] border border-[#E5DFD3] rounded-xl p-4">
-                <p className="font-mono text-xs font-semibold text-[#B47B1E]">Step 02</p>
-                <p className="font-serif text-base font-semibold text-[#16325C] mt-1">
-                  Board Review
-                </p>
-                <p className="text-xs text-stone-600 mt-1">
-                  Evaluation of ministerial qualifications, training, and pastoral testimony.
+                <p className="text-xs text-stone-300 mt-1">
+                  Equipping ministers & lay leaders with pastoral readiness.
                 </p>
               </div>
-              <div className="bg-[#FAF8F3] border border-[#E5DFD3] rounded-xl p-4">
-                <p className="font-mono text-xs font-semibold text-[#B47B1E]">Step 03</p>
-                <p className="font-serif text-base font-semibold text-[#16325C] mt-1">
-                  Commissioning
+              <div className="bg-white/5 border border-[#D4AF37]/30 rounded-xl p-4">
+                <p className="font-mono text-xs font-semibold text-[#E5C158]">Step 02</p>
+                <p className="font-serif text-base font-semibold text-white mt-1">
+                  Ordination
                 </p>
-                <p className="text-xs text-stone-600 mt-1">
-                  Induction orientation and regional deployment as an endorsed CADEFO Chaplain.
+                <p className="text-xs text-stone-300 mt-1">
+                  Non-denominational commissioning and board endorsement.
+                </p>
+              </div>
+              <div className="bg-white/5 border border-[#D4AF37]/30 rounded-xl p-4">
+                <p className="font-mono text-xs font-semibold text-[#E5C158]">Step 03</p>
+                <p className="font-serif text-base font-semibold text-white mt-1">
+                  Specialization
+                </p>
+                <p className="text-xs text-stone-300 mt-1">
+                  Schools, prisons, chapels, sports, security & rescue.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <MediaFrame
-              src="/src/assets/images/chaplaincy_ministry_1797423515414.jpg"
-              alt="CADEFO Chaplain counseling community members"
-              className="rounded-2xl border border-[#E5DFD3] aspect-[4/3]"
+          <div className="lg:col-span-6">
+            <BannerPreview
+              src={BANNER_CHAPLAINCY}
+              alt="Official CADEFO Chaplaincy banner — We Care Matthew 25:35-36, Training, Ordination, Specialization"
               priority="high"
             />
           </div>
         </div>
+        <div className="covenant-ribbon w-full mt-14 -mb-14 lg:mt-20 lg:-mb-20" aria-hidden="true" />
       </section>
 
       <section className="py-16 bg-[#FAF8F3]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <div className="mb-8">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#B47B1E] mb-2">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#8F650D] mb-2">
               How to Become a CADEFO Chaplain
             </p>
-            <h2 className="font-serif text-3xl font-semibold text-[#16325C]">
+            <h2 className="font-serif text-3xl font-semibold text-[#144024]">
               Chaplaincy Application Form
             </h2>
           </div>
@@ -143,7 +151,7 @@ export function ChaplainsPage() {
             <div className="bg-white border border-[#E5DFD3] rounded-2xl p-8 flex items-start gap-4">
               <CheckCircle2 className="w-7 h-7 text-emerald-700 shrink-0 mt-0.5" />
               <div>
-                <h3 className="font-serif text-2xl font-semibold text-[#16325C]">
+                <h3 className="font-serif text-2xl font-semibold text-[#144024]">
                   Application Received ({submittedRef})
                 </h3>
                 <p className="mt-2 text-sm sm:text-base text-stone-600">
@@ -371,8 +379,8 @@ export function ChaplainsPage() {
                 <label className="block text-sm font-medium text-stone-800 mb-1.5">
                   Upload CV / Ministerial Resume (PDF only, max 5MB)
                 </label>
-                <label className="flex items-center gap-3 px-4 py-3 rounded-lg border border-dashed border-stone-300 bg-[#FAF8F3] cursor-pointer hover:border-[#16325C]">
-                  <FileUp className="w-5 h-5 text-[#16325C]" aria-hidden="true" />
+                <label className="flex items-center gap-3 px-4 py-3 rounded-lg border border-dashed border-stone-300 bg-[#FAF8F3] cursor-pointer hover:border-[#144024]">
+                  <FileUp className="w-5 h-5 text-[#144024]" aria-hidden="true" />
                   <span className="text-sm text-stone-700">
                     {cvFile ? `${cvFile.name} (${Math.round(cvFile.size / 1024)} KB)` : 'Choose PDF file'}
                   </span>
@@ -401,7 +409,7 @@ export function ChaplainsPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-7 py-3.5 rounded-lg bg-[#16325C] hover:bg-[#0F2342] text-white font-semibold text-sm cursor-pointer disabled:opacity-60"
+                className="px-7 py-3.5 rounded-lg bg-[#144024] hover:bg-[#0B180F] text-white font-semibold text-sm cursor-pointer disabled:opacity-60"
               >
                 {submitting ? 'Submitting Application...' : 'Submit Chaplain Application'}
               </button>

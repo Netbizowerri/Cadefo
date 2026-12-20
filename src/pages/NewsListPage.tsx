@@ -53,10 +53,10 @@ export function NewsListPage() {
     <section className="py-14 lg:py-20 bg-[#FAF8F3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-10">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#B47B1E] mb-2">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#8F650D] mb-2">
             Editorial & Updates
           </p>
-          <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#16325C]">
+          <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#144024]">
             News Bulletin & Blogs
           </h1>
           <p className="mt-3 text-base text-stone-700">
@@ -78,8 +78,8 @@ export function NewsListPage() {
                 }}
                 className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                   category === cat
-                    ? 'bg-white text-[#16325C] shadow-sm'
-                    : 'text-stone-700 hover:text-[#16325C]'
+                    ? 'bg-white text-[#144024] shadow-sm'
+                    : 'text-stone-700 hover:text-[#144024]'
                 }`}
               >
                 {cat}
@@ -131,12 +131,12 @@ export function NewsListPage() {
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 text-xs text-stone-500">
-                      <span className="font-semibold text-[#B47B1E]">{post.category}</span>
+                      <span className="font-semibold text-[#8F650D]">{post.category}</span>
                       <span aria-hidden="true">·</span>
                       <time>{formatDate(post.publishedAt)}</time>
                     </div>
-                    <h2 className="font-serif text-xl font-semibold text-[#16325C] mt-2 leading-snug">
-                      <Link to={`/news/${post.slug}`} className="hover:text-[#B47B1E]">
+                    <h2 className="font-serif text-xl font-semibold text-[#144024] mt-2 leading-snug">
+                      <Link to={`/news/${post.slug}`} className="hover:text-[#8F650D]">
                         {post.title}
                       </Link>
                     </h2>
@@ -146,7 +146,7 @@ export function NewsListPage() {
                     <span>By {post.author}</span>
                     <Link
                       to={`/news/${post.slug}`}
-                      className="font-semibold text-[#16325C] hover:text-[#B47B1E] inline-flex items-center gap-1"
+                      className="font-semibold text-[#144024] hover:text-[#8F650D] inline-flex items-center gap-1"
                     >
                       Read
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

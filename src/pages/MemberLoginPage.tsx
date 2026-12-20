@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { CheckCircle2, KeyRound } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../lib/authContext.tsx';
+import { CADEFO_CREST } from '../lib/brandAssets.ts';
 import { usePageMeta } from '../lib/format.ts';
 
 export function MemberLoginPage() {
@@ -99,11 +100,18 @@ export function MemberLoginPage() {
   return (
     <section className="py-16 lg:py-24 bg-[#FAF8F3] px-4">
       <div className="max-w-md mx-auto bg-white border border-[#E5DFD3] rounded-2xl p-7 sm:p-9">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#B47B1E] mb-2">
-          <KeyRound className="w-4 h-4" aria-hidden="true" />
-          <span>World Christian Business Club</span>
+        <div className="flex items-center gap-3 mb-4">
+          <img
+            src={CADEFO_CREST}
+            alt="Official CADEFO logo"
+            className="w-12 h-12 rounded-lg bg-black border border-[#D4AF37]/60 object-contain p-0.5 shrink-0"
+            referrerPolicy="no-referrer"
+          />
+          <div className="text-xs font-semibold uppercase tracking-widest text-[#8F650D]">
+            World Christian Business Club
+          </div>
         </div>
-        <h1 className="font-serif text-3xl font-semibold text-[#16325C]">
+        <h1 className="font-serif text-3xl font-semibold text-[#144024]">
           {mode === 'login'
             ? 'Member Login'
             : mode === 'forgot'
@@ -169,11 +177,11 @@ export function MemberLoginPage() {
                   setMode('forgot');
                   setError('');
                 }}
-                className="text-[#16325C] hover:text-[#B47B1E] font-medium cursor-pointer"
+                className="text-[#144024] hover:text-[#8F650D] font-medium cursor-pointer"
               >
                 Forgot password?
               </button>
-              <Link to="/business-club/join" className="text-[#B47B1E] font-semibold">
+              <Link to="/business-club/join" className="text-[#8F650D] font-semibold">
                 New member? Register
               </Link>
             </div>
@@ -181,7 +189,7 @@ export function MemberLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-lg bg-[#16325C] hover:bg-[#0F2342] text-white font-semibold text-sm cursor-pointer disabled:opacity-60"
+              className="w-full py-3 rounded-lg bg-[#144024] hover:bg-[#0B180F] text-white font-semibold text-sm cursor-pointer disabled:opacity-60"
             >
               {loading ? 'Signing in...' : 'Log In'}
             </button>
@@ -212,7 +220,7 @@ export function MemberLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-lg bg-[#16325C] hover:bg-[#0F2342] text-white font-semibold text-sm cursor-pointer disabled:opacity-60"
+              className="w-full py-3 rounded-lg bg-[#144024] hover:bg-[#0B180F] text-white font-semibold text-sm cursor-pointer disabled:opacity-60"
             >
               {loading ? 'Sending Reset Link...' : 'Send Reset Link'}
             </button>
@@ -246,7 +254,7 @@ export function MemberLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-lg bg-[#16325C] hover:bg-[#0F2342] text-white font-semibold text-sm cursor-pointer disabled:opacity-60"
+              className="w-full py-3 rounded-lg bg-[#144024] hover:bg-[#0B180F] text-white font-semibold text-sm cursor-pointer disabled:opacity-60"
             >
               {loading ? 'Updating...' : 'Update Password'}
             </button>

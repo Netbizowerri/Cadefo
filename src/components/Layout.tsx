@@ -2,19 +2,16 @@ import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, MessageCircle, X } from 'lucide-react';
 import { useAuth } from '../lib/authContext.tsx';
+import { CADEFO_CREST, CADEFO_LOGO, CADEFO_MOTTO, CADEFO_MOTTO_REF } from '../lib/brandAssets.ts';
 
-export function CadefoCrest({ className = 'w-7 h-7' }: { className?: string }) {
+export function CadefoCrest({ className = 'w-9 h-9' }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 36 36"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
-      <rect width="36" height="36" rx="8" fill="#16325C" />
-      <circle cx="18" cy="18" r="11" stroke="#C98E2B" strokeWidth="1.5" />
-      <path d="M18 9.5V26.5M12.5 15.5H23.5" stroke="#FAF8F3" strokeWidth="2" strokeLinecap="round" />
-    </svg>
+    <img
+      src={CADEFO_CREST}
+      alt="CADEFO — Christian Africa Development Foundation official emblem"
+      className={`rounded-lg bg-black object-contain border border-[#D4AF37]/60 p-0.5 shrink-0 ${className}`}
+      referrerPolicy="no-referrer"
+    />
   );
 }
 
@@ -42,24 +39,30 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 py-1 border-b-2 ${
       isActive
-        ? 'text-[#16325C] border-[#B47B1E]'
-        : 'text-stone-700 border-transparent hover:text-[#16325C] hover:border-stone-300'
+        ? 'text-[#E5C158] border-[#D4AF37]'
+        : 'text-stone-200 border-transparent hover:text-[#E5C158] hover:border-[#D4AF37]/60'
     }`;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF8F3] text-[#1C1917]">
-      {/* Sticky Header adhering strictly to 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-40 bg-[#FAF8F3]/95 backdrop-blur-sm border-b border-[#E5DFD3]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
-          {/* Zone 1: Single-line Brand Wordmark */}
+      {/* Sticky Header matching Footer dark obsidian background */}
+      <header className="sticky top-0 z-40 bg-[#0B180F] text-stone-200 border-b border-[#144024]">
+        <div className="covenant-ribbon w-full" aria-hidden="true" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[76px] py-2 flex items-center justify-between gap-4 lg:gap-8">
+          {/* Zone 1: Image logo only (40% of 600x150 = 240x60) */}
           <Link
             to="/"
-            className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-[#B47B1E]"
+            className="flex items-center shrink-0 focus-visible:outline-[#E5C158]"
+            aria-label="CADEFO Home"
           >
-            <CadefoCrest className="w-8 h-8 shrink-0" />
-            <span className="font-serif text-xl font-bold tracking-tight text-[#16325C]">
-              CADEFO
-            </span>
+            <img
+              src={CADEFO_LOGO}
+              alt="CADEFO — Christian Africa Development Foundation"
+              width={240}
+              height={60}
+              className="w-[180px] h-[45px] sm:w-[240px] sm:h-[60px] object-contain shrink-0"
+              referrerPolicy="no-referrer"
+            />
           </Link>
 
           {/* Zone 2: 5 concise single-line navigation links */}
@@ -78,7 +81,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setProgramsOpen((o) => !o)}
-                className="flex items-center gap-1 text-sm font-medium text-stone-700 hover:text-[#16325C] whitespace-nowrap shrink-0 py-1 cursor-pointer"
+                className="flex items-center gap-1 text-sm font-medium text-stone-200 hover:text-[#E5C158] whitespace-nowrap shrink-0 py-1 cursor-pointer transition-colors"
                 aria-expanded={programsOpen}
               >
                 Programs
@@ -86,32 +89,32 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </button>
               {programsOpen && (
                 <div className="absolute left-0 top-full pt-2 w-56 z-50">
-                  <div className="bg-white border border-[#E5DFD3] rounded-xl shadow-lg py-2">
+                  <div className="bg-[#0B180F] border border-[#144024] rounded-xl shadow-xl py-2">
                     <Link
                       to="/challenge-college"
                       onClick={() => setProgramsOpen(false)}
-                      className="block px-4 py-2.5 text-sm text-stone-800 hover:bg-[#FAF8F3] hover:text-[#16325C]"
+                      className="block px-4 py-2.5 text-sm text-stone-200 hover:bg-[#144024] hover:text-[#E5C158] transition-colors"
                     >
                       Challenge College
                     </Link>
                     <Link
                       to="/chaplains"
                       onClick={() => setProgramsOpen(false)}
-                      className="block px-4 py-2.5 text-sm text-stone-800 hover:bg-[#FAF8F3] hover:text-[#16325C]"
+                      className="block px-4 py-2.5 text-sm text-stone-200 hover:bg-[#144024] hover:text-[#E5C158] transition-colors"
                     >
                       CADEFO Chaplains
                     </Link>
                     <Link
                       to="/insurance"
                       onClick={() => setProgramsOpen(false)}
-                      className="block px-4 py-2.5 text-sm text-stone-800 hover:bg-[#FAF8F3] hover:text-[#16325C]"
+                      className="block px-4 py-2.5 text-sm text-stone-200 hover:bg-[#144024] hover:text-[#E5C158] transition-colors"
                     >
                       Life Insurance Group
                     </Link>
                     <Link
                       to="/bookshop"
                       onClick={() => setProgramsOpen(false)}
-                      className="block px-4 py-2.5 text-sm text-stone-800 hover:bg-[#FAF8F3] hover:text-[#16325C]"
+                      className="block px-4 py-2.5 text-sm text-stone-200 hover:bg-[#144024] hover:text-[#E5C158] transition-colors"
                     >
                       Bookshop
                     </Link>
@@ -127,17 +130,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </NavLink>
           </nav>
 
-          {/* Zone 3: Member Login link + Gold CTA button */}
+          {/* Zone 3: Member Login link + Metallic Gold CTA button */}
           <div className="hidden lg:flex items-center gap-5 shrink-0">
             <Link
               to={memberToken ? '/business-club/account' : '/business-club/login'}
-              className="text-sm font-medium text-[#16325C] hover:text-[#B47B1E] whitespace-nowrap shrink-0 transition-colors"
+              className="text-sm font-medium text-stone-200 hover:text-[#E5C158] whitespace-nowrap shrink-0 transition-colors"
             >
               {memberToken ? 'Member Account' : 'Member Login'}
             </Link>
             <Link
               to="/business-club/join"
-              className="px-4 py-2.5 rounded-lg bg-[#B47B1E] hover:bg-[#9C6816] text-white text-sm font-semibold whitespace-nowrap shrink-0 transition-colors shadow-sm"
+              className="px-4 py-2.5 rounded-lg bg-[#D4AF37] hover:bg-[#E5C158] text-[#0B180F] text-sm font-bold whitespace-nowrap shrink-0 transition-colors shadow-sm"
             >
               Join the Business Club
             </Link>
@@ -147,7 +150,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
-            className="lg:hidden p-2.5 rounded-lg text-[#16325C] hover:bg-stone-200/60 min-w-[44px] min-h-[44px] flex items-center justify-center"
+            className="lg:hidden p-2.5 rounded-lg text-[#E5C158] hover:bg-white/10 min-w-[44px] min-h-[44px] flex items-center justify-center transition-colors"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -157,7 +160,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
         {/* Mobile Menu */}
         {mobileOpen && (
-          <div className="lg:hidden bg-white border-t border-[#E5DFD3] px-4 py-5 space-y-1">
+          <div className="lg:hidden bg-[#0B180F] border-t border-[#144024] px-4 py-5 space-y-1">
             {[
               { to: '/', label: 'Home' },
               { to: '/about', label: 'About Us' },
@@ -173,23 +176,23 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 key={item.to}
                 to={item.to}
                 onClick={() => setMobileOpen(false)}
-                className="block px-3 py-3 rounded-lg text-base font-medium text-stone-800 hover:bg-[#FAF8F3] hover:text-[#16325C]"
+                className="block px-3 py-3 rounded-lg text-base font-medium text-stone-200 hover:bg-[#144024] hover:text-[#E5C158] transition-colors"
               >
                 {item.label}
               </Link>
             ))}
-            <div className="pt-4 mt-3 border-t border-[#E5DFD3] flex flex-col gap-3">
+            <div className="pt-4 mt-3 border-t border-white/15 flex flex-col gap-3">
               <Link
                 to={memberToken ? '/business-club/account' : '/business-club/login'}
                 onClick={() => setMobileOpen(false)}
-                className="w-full py-3 px-4 text-center rounded-lg border border-[#16325C] text-[#16325C] font-semibold text-sm"
+                className="w-full py-3 px-4 text-center rounded-lg border border-[#D4AF37]/60 text-[#E5C158] hover:bg-white/10 font-semibold text-sm transition-colors"
               >
                 {memberToken ? 'Member Account' : 'Member Login'}
               </Link>
               <Link
                 to="/business-club/join"
                 onClick={() => setMobileOpen(false)}
-                className="w-full py-3 px-4 text-center rounded-lg bg-[#B47B1E] text-white font-semibold text-sm"
+                className="w-full py-3 px-4 text-center rounded-lg bg-[#D4AF37] hover:bg-[#E5C158] text-[#0B180F] font-bold text-sm transition-colors"
               >
                 Join the Business Club
               </Link>
@@ -200,20 +203,28 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
       <main className="flex-1">{children}</main>
 
-      {/* Quiet Editorial Footer */}
-      <footer className="bg-[#0F2342] text-stone-200 border-t border-[#16325C]">
+      {/* Quiet Editorial Footer anchored in Crest Obsidian & Official CADEFO Logo */}
+      <footer className="bg-[#0B180F] text-stone-200 border-t border-[#144024]">
+        <div className="covenant-ribbon w-full" aria-hidden="true" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             <div className="space-y-4">
-              <div className="flex items-center gap-2.5">
-                <CadefoCrest className="w-8 h-8" />
-                <span className="font-serif text-xl font-bold text-white tracking-tight">
-                  CADEFO
-                </span>
-              </div>
+              <Link to="/" className="inline-block" aria-label="CADEFO Home">
+                <img
+                  src={CADEFO_LOGO}
+                  alt="CADEFO — Christian Africa Development Foundation"
+                  width={240}
+                  height={60}
+                  className="w-[240px] h-[60px] object-contain"
+                  referrerPolicy="no-referrer"
+                />
+              </Link>
+              <p className="text-sm font-serif italic text-[#E5C158]">
+                “{CADEFO_MOTTO}” — {CADEFO_MOTTO_REF}
+              </p>
               <p className="text-sm text-stone-300 leading-relaxed">
-                Christian Africa Development Foundation. Raising ethical Christian enterprises,
-                community chaplains, and compassionate member stewardship across Africa.
+                Raising ethical Christian enterprises, community chaplains, and compassionate member
+                stewardship across Africa.
               </p>
             </div>
 
@@ -223,32 +234,32 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </h3>
               <ul className="space-y-2.5 text-sm text-stone-300">
                 <li>
-                  <Link to="/about" className="hover:text-[#E2B25C] transition-colors">
+                  <Link to="/about" className="hover:text-[#E5C158] transition-colors">
                     About CADEFO
                   </Link>
                 </li>
                 <li>
-                  <Link to="/business-club" className="hover:text-[#E2B25C] transition-colors">
+                  <Link to="/business-club" className="hover:text-[#E5C158] transition-colors">
                     World Christian Business Club
                   </Link>
                 </li>
                 <li>
-                  <Link to="/challenge-college" className="hover:text-[#E2B25C] transition-colors">
+                  <Link to="/challenge-college" className="hover:text-[#E5C158] transition-colors">
                     Challenge College
                   </Link>
                 </li>
                 <li>
-                  <Link to="/chaplains" className="hover:text-[#E2B25C] transition-colors">
+                  <Link to="/chaplains" className="hover:text-[#E5C158] transition-colors">
                     CADEFO Chaplains
                   </Link>
                 </li>
                 <li>
-                  <Link to="/insurance" className="hover:text-[#E2B25C] transition-colors">
+                  <Link to="/insurance" className="hover:text-[#E5C158] transition-colors">
                     Members’ Life Insurance Group
                   </Link>
                 </li>
                 <li>
-                  <Link to="/bookshop" className="hover:text-[#E2B25C] transition-colors">
+                  <Link to="/bookshop" className="hover:text-[#E5C158] transition-colors">
                     Bookshop
                   </Link>
                 </li>
@@ -261,32 +272,32 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </h3>
               <ul className="space-y-2.5 text-sm text-stone-300">
                 <li>
-                  <Link to="/business-club/join" className="hover:text-[#E2B25C] transition-colors">
+                  <Link to="/business-club/join" className="hover:text-[#E5C158] transition-colors">
                     Register Online
                   </Link>
                 </li>
                 <li>
-                  <Link to="/business-club/login" className="hover:text-[#E2B25C] transition-colors">
+                  <Link to="/business-club/login" className="hover:text-[#E5C158] transition-colors">
                     Member Login
                   </Link>
                 </li>
                 <li>
-                  <Link to="/news" className="hover:text-[#E2B25C] transition-colors">
+                  <Link to="/news" className="hover:text-[#E5C158] transition-colors">
                     News Bulletin & Blogs
                   </Link>
                 </li>
                 <li>
-                  <Link to="/privacy-policy" className="hover:text-[#E2B25C] transition-colors">
+                  <Link to="/privacy-policy" className="hover:text-[#E5C158] transition-colors">
                     Privacy Policy (NDPA)
                   </Link>
                 </li>
                 <li>
-                  <Link to="/terms" className="hover:text-[#E2B25C] transition-colors">
+                  <Link to="/terms" className="hover:text-[#E5C158] transition-colors">
                     Membership Terms
                   </Link>
                 </li>
                 <li>
-                  <Link to="/admin" className="hover:text-[#E2B25C] transition-colors">
+                  <Link to="/admin" className="hover:text-[#E5C158] transition-colors">
                     Staff Admin Portal
                   </Link>
                 </li>
@@ -302,7 +313,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <p>
                   <a
                     href={`tel:${publicConfig.contactPhone}`}
-                    className="hover:text-[#E2B25C] transition-colors"
+                    className="hover:text-[#E5C158] transition-colors"
                   >
                     {publicConfig.contactPhone}
                   </a>
@@ -310,7 +321,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <p>
                   <a
                     href={`mailto:${publicConfig.contactEmail}`}
-                    className="hover:text-[#E2B25C] transition-colors"
+                    className="hover:text-[#E5C158] transition-colors"
                   >
                     {publicConfig.contactEmail}
                   </a>
@@ -321,7 +332,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       href={publicConfig.facebookUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-[#E2B25C]"
+                      className="hover:text-[#E5C158]"
                     >
                       Facebook
                     </a>
@@ -331,7 +342,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       href={publicConfig.xUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-[#E2B25C]"
+                      className="hover:text-[#E5C158]"
                     >
                       X
                     </a>
@@ -341,7 +352,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       href={publicConfig.linkedinUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-[#E2B25C]"
+                      className="hover:text-[#E5C158]"
                     >
                       LinkedIn
                     </a>
@@ -374,7 +385,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with CADEFO on WhatsApp"
-        className="fixed bottom-4 right-4 z-30 flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#166534] hover:bg-[#14532D] text-white text-sm font-semibold shadow-lg transition-transform duration-150 hover:-translate-y-0.5"
+        className="fixed bottom-4 right-4 z-30 flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#166534] hover:bg-[#14532D] border border-[#D4AF37]/40 text-white text-sm font-semibold shadow-lg transition-transform duration-150 hover:-translate-y-0.5"
       >
         <MessageCircle className="w-4 h-4" aria-hidden="true" />
         <span className="hidden sm:inline whitespace-nowrap">WhatsApp Desk</span>
