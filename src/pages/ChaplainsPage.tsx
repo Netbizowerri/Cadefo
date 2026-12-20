@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, FileUp, HeartHandshake } from 'lucide-react';
 import { BannerPreview } from '../components/MediaFrame.tsx';
-import { BANNER_CHAPLAINCY } from '../lib/brandAssets.ts';
+import { BANNER_CHAPLAINCY, CHAPLAINS_LOGO } from '../lib/brandAssets.ts';
 import { usePageMeta } from '../lib/format.ts';
 
 export function ChaplainsPage() {
@@ -74,9 +74,20 @@ export function ChaplainsPage() {
       <section className="bg-[#0B180F] text-white border-b border-[#144024] py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#E5C158] mb-3">
-              <HeartHandshake className="w-4 h-4" aria-hidden="true" />
-              <span>CADEFO Chaplaincy · We Care (Matthew 25:35–36)</span>
+            <div className="flex items-center gap-4 mb-4">
+              <img
+                src={CHAPLAINS_LOGO}
+                alt="Official CADEFO Chaplains logo — We Care Matthew 25:35-36"
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-black border-2 border-[#D4AF37]/70 object-cover shadow-xl shrink-0"
+                referrerPolicy="no-referrer"
+              />
+              <div>
+                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#E5C158]">
+                  <HeartHandshake className="w-4 h-4" aria-hidden="true" />
+                  <span>CADEFO Chaplaincy · We Care</span>
+                </div>
+                <p className="text-xs text-stone-300 mt-1">Matthew 25:35–36</p>
+              </div>
             </div>
             <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-white">
               Welcome to CADEFO Chaplaincy

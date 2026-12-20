@@ -7,6 +7,7 @@ import {
   CADEFO_CREST,
   CADEFO_MOTTO,
   CADEFO_MOTTO_REF,
+  FOUNDER_PORTRAIT,
 } from '../lib/brandAssets.ts';
 import { usePageMeta } from '../lib/format.ts';
 
@@ -89,17 +90,65 @@ export function AboutPage() {
                 businesses, ministries, and community service reflect enduring trustworthiness.
               </p>
             </div>
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="w-full max-w-[300px] bg-black border border-[#D4AF37]/50 rounded-2xl p-3 shadow-2xl">
-                <img
-                  src={CADEFO_CREST}
-                  alt="Official CADEFO logo featuring the Africa map, cross, lamb, lion, and gold chevron border"
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="sync"
-                  referrerPolicy="no-referrer"
-                  className="w-full aspect-square object-contain rounded-xl"
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="relative w-full max-w-[360px] pt-4 pr-4 pb-2 pl-2">
+                {/* Ambient warm gold & forest halo */}
+                <div
+                  className="absolute -inset-3 rounded-3xl opacity-70 pointer-events-none blur-2xl"
+                  style={{
+                    background:
+                      'radial-gradient(circle at 60% 35%, rgba(212,175,55,0.28) 0%, rgba(20,64,36,0.35) 55%, transparent 80%)',
+                  }}
+                  aria-hidden="true"
                 />
+
+                {/* Offset architectural gold frame */}
+                <div
+                  className="absolute top-0 right-0 bottom-6 left-6 rounded-2xl border border-[#D4AF37]/55 pointer-events-none"
+                  aria-hidden="true"
+                />
+
+                {/* Decorative subtle inner dot-grid corner accents */}
+                <div
+                  className="absolute -bottom-1 left-0 w-16 h-16 rounded-bl-2xl border-b-2 border-l-2 border-[#D4AF37]/80 pointer-events-none"
+                  aria-hidden="true"
+                />
+
+                {/* Portrait pedestal card */}
+                <figure className="relative rounded-2xl overflow-hidden bg-[#0B180F] border border-[#D4AF37]/70 shadow-2xl">
+                  <div className="aspect-[4/5] w-full overflow-hidden">
+                    <img
+                      src={FOUNDER_PORTRAIT}
+                      alt="Yemi Omo-Oshikoya Aanu, Esq. — Founder and President of CADEFO"
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="sync"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <figcaption className="relative px-5 py-4 bg-gradient-to-t from-[#0B180F] via-[#0B180F]/95 to-[#144024]/90 border-t border-[#D4AF37]/35">
+                    <div className="flex items-center justify-between gap-3">
+                      <div>
+                        <p className="font-serif text-lg font-semibold text-[#E5C158] leading-snug">
+                          Yemi Omo-Oshikoya Aanu, Esq.
+                        </p>
+                        <p className="text-xs text-stone-200 mt-0.5">
+                          Founder & President, CADEFO
+                        </p>
+                      </div>
+                      <img
+                        src={CADEFO_CREST}
+                        alt="CADEFO Emblem"
+                        className="w-10 h-10 rounded-lg bg-black border border-[#D4AF37]/50 object-contain p-0.5 shrink-0"
+                        referrerPolicy="no-referrer"
+                      />
+                    </div>
+                    <p className="text-[11px] text-stone-400 mt-2 tracking-wide">
+                      D. Christian Ministry · LL.B, BL · Author & Visionary
+                    </p>
+                  </figcaption>
+                </figure>
               </div>
             </div>
           </div>
@@ -110,13 +159,23 @@ export function AboutPage() {
       {/* Official Crest Symbolism */}
       <section className="py-16 bg-white border-b border-[#E5DFD3]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-10">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#8F650D] mb-2">
-              Our Official Emblem
-            </p>
-            <h2 className="font-serif text-3xl font-semibold text-[#144024]">
-              Meaning of the CADEFO Crest
-            </h2>
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#8F650D] mb-2">
+                Our Official Emblem
+              </p>
+              <h2 className="font-serif text-3xl font-semibold text-[#144024]">
+                Meaning of the CADEFO Crest
+              </h2>
+            </div>
+            <div className="w-24 h-24 rounded-2xl bg-black border border-[#D4AF37]/60 p-1.5 shadow-md shrink-0">
+              <img
+                src={CADEFO_CREST}
+                alt="Official CADEFO crest depicting Africa map, cross, lamb, lion, and gold chevron ring"
+                className="w-full h-full object-contain rounded-xl"
+                referrerPolicy="no-referrer"
+              />
+            </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {EMBLEM_SYMBOLS.map((sym, i) => (

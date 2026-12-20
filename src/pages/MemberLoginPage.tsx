@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../lib/authContext.tsx';
-import { CADEFO_CREST } from '../lib/brandAssets.ts';
+import { WCBC_LOGO } from '../lib/brandAssets.ts';
 import { usePageMeta } from '../lib/format.ts';
 
 export function MemberLoginPage() {
@@ -102,9 +102,9 @@ export function MemberLoginPage() {
       <div className="max-w-md mx-auto bg-white border border-[#E5DFD3] rounded-2xl p-7 sm:p-9">
         <div className="flex items-center gap-3 mb-4">
           <img
-            src={CADEFO_CREST}
-            alt="Official CADEFO logo"
-            className="w-12 h-12 rounded-lg bg-black border border-[#D4AF37]/60 object-contain p-0.5 shrink-0"
+            src={WCBC_LOGO}
+            alt="Official World Christian Business Club logo"
+            className="w-14 h-14 rounded-full bg-black border-2 border-[#D4AF37]/70 object-cover shadow-sm shrink-0"
             referrerPolicy="no-referrer"
           />
           <div className="text-xs font-semibold uppercase tracking-widest text-[#8F650D]">

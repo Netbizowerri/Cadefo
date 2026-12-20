@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { CheckCircle2, Copy, CreditCard, Download, Lock, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../lib/authContext.tsx';
+import { WCBC_LOGO } from '../lib/brandAssets.ts';
 import { formatDate, formatNaira, usePageMeta } from '../lib/format.ts';
 
 interface CheckoutSession {
@@ -281,20 +282,28 @@ export function BusinessClubJoinPage() {
   return (
     <section className="py-12 lg:py-16 bg-[#FAF8F3]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="mb-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#8F650D] mb-2">
-            World Christian Business Club
-          </p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#144024]">
-            Member Registration ({formatNaira(publicConfig.membershipFeeKobo)}/Year)
-          </h1>
-          <p className="mt-2 text-sm sm:text-base text-stone-600">
-            Already registered?{' '}
-            <Link to="/business-club/login" className="font-semibold text-[#144024] underline">
-              Log in with your Membership Number
-            </Link>
-            .
-          </p>
+        <div className="mb-8 flex items-center gap-4">
+          <img
+            src={WCBC_LOGO}
+            alt="Official World Christian Business Club logo"
+            className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-black border-2 border-[#D4AF37]/70 object-cover shadow-md shrink-0"
+            referrerPolicy="no-referrer"
+          />
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#8F650D] mb-1">
+              World Christian Business Club
+            </p>
+            <h1 className="font-serif text-2xl sm:text-4xl font-semibold text-[#144024]">
+              Member Registration ({formatNaira(publicConfig.membershipFeeKobo)}/Year)
+            </h1>
+            <p className="mt-1.5 text-sm text-stone-600">
+              Already registered?{' '}
+              <Link to="/business-club/login" className="font-semibold text-[#144024] underline">
+                Log in with your Membership Number
+              </Link>
+              .
+            </p>
+          </div>
         </div>
 
         {/* Paystack Checkout Panel when awaiting payment confirmation */}

@@ -9,6 +9,18 @@ export const CADEFO_LOGO =
 export const CADEFO_CREST =
   '/assets/aistudio/WhatsApp_Image_2026-12-20_at_5.03.36_AM_9bbcbbdb.jpeg';
 
+// Official Founder portrait (About page hero)
+export const FOUNDER_PORTRAIT =
+  'https://res.cloudinary.com/titznrnk/image/upload/v1797741172/WhatsApp_Image_2026-12-20_at_5.03.36_AM_3.jpg';
+
+// Official World Christian Business Club logo
+export const WCBC_LOGO =
+  'https://res.cloudinary.com/titznrnk/image/upload/v1797741172/WhatsApp_Image_2026-12-20_at_5.03.36_AM_2.jpg';
+
+// Official CADEFO Chaplains logo
+export const CHAPLAINS_LOGO =
+  'https://res.cloudinary.com/titznrnk/image/upload/v1797741172/WhatsApp_Image_2026-12-20_at_5.03.36_AM_1.jpg';
+
 export const BANNER_BUSINESS_CLUB =
   '/assets/aistudio/WhatsApp_Image_2026-12-20_at_5.03.35_AM__1__1e2907fb.jpeg';
 

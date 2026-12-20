@@ -7,6 +7,7 @@ import {
   BANNER_BUSINESS_CLUB,
   CADEFO_MOTTO,
   CADEFO_MOTTO_REF,
+  WCBC_LOGO,
 } from '../lib/brandAssets.ts';
 import { formatNaira, usePageMeta } from '../lib/format.ts';
 
@@ -47,12 +48,22 @@ export function BusinessClubPage() {
       <section className="bg-[#0B180F] text-white py-14 lg:py-20 border-b border-[#144024]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6">
-            <p className="font-serif italic text-sm text-[#E5C158] mb-2">
-              “{CADEFO_MOTTO}” — {CADEFO_MOTTO_REF}
-            </p>
-            <p className="text-xs font-semibold uppercase tracking-widest text-stone-300 mb-3">
-              World Christian Business Club · Unity (John 17 KJV)
-            </p>
+            <div className="flex items-center gap-4 mb-5">
+              <img
+                src={WCBC_LOGO}
+                alt="Official World Christian Business Club logo"
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-black border-2 border-[#D4AF37]/70 object-cover shadow-xl shrink-0"
+                referrerPolicy="no-referrer"
+              />
+              <div>
+                <p className="font-serif italic text-sm text-[#E5C158]">
+                  “{CADEFO_MOTTO}” — {CADEFO_MOTTO_REF}
+                </p>
+                <p className="text-xs font-semibold uppercase tracking-widest text-stone-300 mt-1">
+                  World Christian Business Club · Unity (John 17 KJV)
+                </p>
+              </div>
+            </div>
             <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-white leading-tight">
               Never Walk Alone Again
             </h1>

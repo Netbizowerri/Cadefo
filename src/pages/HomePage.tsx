@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, CheckCircle2, HeartHandshake, ShieldCheck, Users } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, HeartHandshake, Users } from 'lucide-react';
 import { BannerPreview, MediaFrame, Reveal } from '../components/MediaFrame.tsx';
 import { useAuth } from '../lib/authContext.tsx';
 import {
@@ -11,6 +11,8 @@ import {
   CADEFO_CREST,
   CADEFO_MOTTO,
   CADEFO_MOTTO_REF,
+  CHAPLAINS_LOGO,
+  WCBC_LOGO,
 } from '../lib/brandAssets.ts';
 import { formatDate, formatNaira, usePageMeta } from '../lib/format.ts';
 
@@ -226,7 +228,12 @@ export function HomePage() {
       <section className="bg-[#144024] text-white border-b border-[#0B180F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-3 text-center sm:text-left">
-            <ShieldCheck className="w-5 h-5 text-[#E5C158] shrink-0" aria-hidden="true" />
+            <img
+              src={WCBC_LOGO}
+              alt="World Christian Business Club logo"
+              className="w-10 h-10 rounded-full bg-black border border-[#D4AF37]/70 object-cover shrink-0"
+              referrerPolicy="no-referrer"
+            />
             <span className="font-serif text-base sm:text-lg font-medium tracking-wide">
               Never Walk Alone Again · Learn · Build · Mentor · Invest · Create
             </span>
@@ -326,15 +333,23 @@ export function HomePage() {
       {/* World Christian Business Club Benefits */}
       <section className="py-16 lg:py-24 bg-[#FAF8F3] border-b border-[#E5DFD3]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-12">
-            <p className="text-xs font-semibold tracking-widest uppercase text-[#8F650D] mb-2">
-              World Christian Business Club
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#144024]">
-              Five Pillars Included in Your {formatNaira(publicConfig.membershipFeeKobo)} Annual
-              Membership
-            </h2>
-          </div>
+            <div className="max-w-2xl mb-12 flex items-center gap-4">
+              <img
+                src={WCBC_LOGO}
+                alt="World Christian Business Club logo"
+                className="w-16 h-16 rounded-full bg-black border-2 border-[#D4AF37]/70 object-cover shadow-md shrink-0"
+                referrerPolicy="no-referrer"
+              />
+              <div>
+                <p className="text-xs font-semibold tracking-widest uppercase text-[#8F650D] mb-1">
+                  World Christian Business Club
+                </p>
+                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#144024]">
+                  Five Pillars Included in Your {formatNaira(publicConfig.membershipFeeKobo)} Annual
+                  Membership
+                </h2>
+              </div>
+            </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {benefits.map((b, idx) => (
@@ -415,13 +430,23 @@ export function HomePage() {
           <Reveal delay={0.08}>
             <div className="bg-[#FAF8F3] border border-[#E5DFD3] rounded-2xl p-7 h-full flex flex-col justify-between">
               <div>
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#8F650D]">
-                  <HeartHandshake className="w-4 h-4" aria-hidden="true" />
-                  <span>CADEFO Chaplains · Matthew 25:35–36</span>
+                <div className="flex items-center gap-3.5">
+                  <img
+                    src={CHAPLAINS_LOGO}
+                    alt="CADEFO Chaplains logo"
+                    className="w-14 h-14 rounded-full bg-black border-2 border-[#D4AF37]/70 object-cover shadow-sm shrink-0"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div>
+                    <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#8F650D]">
+                      <HeartHandshake className="w-4 h-4" aria-hidden="true" />
+                      <span>CADEFO Chaplains · Matthew 25:35–36</span>
+                    </div>
+                    <h3 className="font-serif text-2xl font-semibold text-[#144024] mt-1">
+                      We Care · Training, Ordination & Specialization
+                    </h3>
+                  </div>
                 </div>
-                <h3 className="font-serif text-2xl font-semibold text-[#144024] mt-2">
-                  We Care · Training, Ordination & Specialization
-                </h3>
                 <p className="mt-3 text-stone-600 text-sm sm:text-base leading-relaxed">
                   Serve in Church without borders across schools, prisons, inter-denominational
                   chapels, sports, security, and community rescue. Apply online with references and
