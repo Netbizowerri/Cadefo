@@ -23,6 +23,7 @@ import {
   settings,
 } from '../db/schema.ts';
 import { adminAuth } from '../lib/firebase-admin.ts';
+import { getActiveBackend, isAppwriteConfigured } from './appwrite/config.ts';
 import { generateMemberEbookPdf } from './ebook.ts';
 import { sendTransactionalEmail } from './email.ts';
 import {
@@ -200,6 +201,14 @@ export function createApiRouter() {
   // ── Health & Public Config ──────────────────────────────────────────────────
   router.get('/health', (_req, res) => {
     res.json({ ok: true });
+  });
+
+  router.get('/backend/status', (_req, res) => {
+    res.json({
+      activeBackend: getActiveBackend(),
+      appwriteConfigured: isAppwriteConfigured(),
+      cloudSqlConfigured: Boolean(process.env['SQL_HOST']?.trim()),
+    });
   });
 
   router.get('/public/config', async (_req, res) => {

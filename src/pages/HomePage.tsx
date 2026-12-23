@@ -410,9 +410,9 @@ export function HomePage() {
                   Deep Spiritual & Magnanimous Temporal Training
                 </h3>
                 <p className="mt-3 text-stone-600 text-sm sm:text-base leading-relaxed">
-                  Featuring the 10-volume series <em>Last Days Ministry to the Lost Sheep of the
-                  House of Israel</em> by Yemi Omo-Oshikoya Aanu—a 10-step re-alignment for leaders,
-                  pastors, and marketplace builders.
+                  <em>Christian for the WRONG Reasons</em> — a 10 step realignment course in{' '}
+                  <em>Last Days Ministry to the Lost Sheep of the House of Israel</em> by Yemi Aanu
+                  (The Realignment Coach for this Dispensation). All 10 books available on Amazon.com.
                 </p>
               </div>
               <div className="mt-6">
