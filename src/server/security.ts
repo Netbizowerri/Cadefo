@@ -123,7 +123,9 @@ export function verifyEbookToken(token: string): { memberId: number } | null {
   }
 }
 
-export const UPLOAD_ROOT = path.resolve(process.cwd(), 'uploads');
+export const UPLOAD_ROOT = process.env['VERCEL']
+  ? path.join('/tmp', 'cadefo-uploads')
+  : path.resolve(process.cwd(), 'uploads');
 
 export function resolveSafeUploadPath(subpath: string): string | null {
   const cleaned = subpath.replace(/^\/+/, '');

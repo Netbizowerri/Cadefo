@@ -35,6 +35,7 @@ export function AdminDashboardPage() {
   const { adminToken, adminInfo, setAdminSession, adminFetch, refreshConfig } = useAuth();
   const navigate = useNavigate();
   const [authErr, setAuthErr] = useState('');
+  const [loginLoading, setLoginLoading] = useState(false);
 
   // Login form
   const [loginForm, setLoginForm] = useState({ email: '', password: '' });
@@ -143,18 +144,33 @@ export function AdminDashboardPage() {
   async function handleAdminLogin(e: React.FormEvent) {
     e.preventDefault();
     setAuthErr('');
-    const res = await fetch('/api/auth/admin/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(loginForm),
-    });
-    const data = (await res.json()) as { token?: string; admin?: AdminInfo; error?: string };
-    if (!res.ok || !data.token || !data.admin) {
-      setAuthErr(data.error || 'Invalid credentials.');
-      return;
+    setLoginLoading(true);
+    try {
+      const res = await fetch('/api/auth/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(loginForm),
+      });
+      const contentType = res.headers.get('content-type') || '';
+      const data = contentType.includes('application/json')
+        ? ((await res.json()) as { token?: string; admin?: AdminInfo; error?: string })
+        : null;
+      if (!res.ok || !data?.token || !data.admin) {
+        const errorMessage =
+          data?.error ||
+          (res.ok
+            ? 'Invalid sign-in response from the server.'
+            : `Sign in failed (HTTP ${res.status}). Please try again.`);
+        setAuthErr(errorMessage);
+        return;
+      }
+      setAdminSession(data.token, data.admin);
+      navigate('/admin', { replace: true });
+    } catch {
+      setAuthErr('Unable to reach the admin sign-in service. Please try again.');
+    } finally {
+      setLoginLoading(false);
     }
-    setAdminSession(data.token, data.admin);
-    navigate('/admin', { replace: true });
   }
 
   async function downloadProtectedFile(url: string, filename: string) {
@@ -218,9 +234,10 @@ export function AdminDashboardPage() {
             />
             <button
               type="submit"
-              className="w-full py-3 rounded-lg bg-[#144024] hover:bg-[#0B180F] text-white font-semibold text-sm cursor-pointer"
+              disabled={loginLoading}
+              className="w-full py-3 rounded-lg bg-[#144024] hover:bg-[#0B180F] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm cursor-pointer"
             >
-              Sign In to Admin
+              {loginLoading ? 'Signing In...' : 'Sign In to Admin'}
             </button>
           </form>
         </div>

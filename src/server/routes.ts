@@ -70,8 +70,13 @@ import {
 // Ensure upload directories exist securely outside webroot
 const CHAPLAIN_CV_DIR = path.join(UPLOAD_ROOT, 'chaplain-cvs');
 const CLAIM_DOCS_DIR = path.join(UPLOAD_ROOT, 'insurance-claims');
-fs.mkdirSync(CHAPLAIN_CV_DIR, { recursive: true });
-fs.mkdirSync(CLAIM_DOCS_DIR, { recursive: true });
+for (const uploadDir of [CHAPLAIN_CV_DIR, CLAIM_DOCS_DIR]) {
+  try {
+    fs.mkdirSync(uploadDir, { recursive: true });
+  } catch (error) {
+    console.error(`Failed to create upload directory ${uploadDir}:`, error);
+  }
+}
 
 class FileTypeValidationError extends Error {
   constructor(message: string) {
@@ -206,7 +211,12 @@ export function createApiRouter() {
   const router = express.Router();
 
   // Lazy seed middleware on API calls
-  router.use(async (_req, _res, next) => {
+  router.use(async (req, _res, next) => {
+    // Admin sign-in only uses Appwrite Auth; it must not depend on database seeding.
+    if (req.path === '/auth/admin/login') {
+      next();
+      return;
+    }
     try {
       await ensureSeeded();
       next();
