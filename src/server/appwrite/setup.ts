@@ -300,19 +300,6 @@ const COLLECTIONS: CollectionSpec[] = [
     ],
   },
   {
-    id: APPWRITE_COLLECTIONS.adminUsers,
-    name: 'Admin Users',
-    permissions: [],
-    attributes: [
-      { kind: 'string', key: 'email', size: 180, required: true },
-      { kind: 'string', key: 'fullName', size: 160, required: true },
-      { kind: 'string', key: 'appwriteUserId', size: 64, required: false },
-      { kind: 'string', key: 'passwordHash', size: 256, required: false },
-      { kind: 'string', key: 'role', size: 32, required: false, default: 'editor' },
-    ],
-    indexes: [{ key: 'idx_admins_email', type: DatabasesIndexType.Unique, attributes: ['email'] }],
-  },
-  {
     id: APPWRITE_COLLECTIONS.auditLog,
     name: 'Audit Log',
     permissions: [],
@@ -535,7 +522,7 @@ async function runSetup() {
     }
   }
 
-  console.log('Appwrite database, 15 collections, 3 private buckets, and defaults are ready.');
+  console.log('Appwrite database, 14 collections, 3 private buckets, and defaults are ready.');
 }
 
 runSetup().catch((err) => {

@@ -13,7 +13,6 @@ export const APPWRITE_COLLECTIONS = {
   posts: 'posts',
   contactMessages: 'contact_messages',
   bookshopWaitlist: 'bookshop_waitlist',
-  adminUsers: 'admin_users',
   auditLog: 'audit_log',
   emailOutbox: 'email_outbox',
 } as const;

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   BookOpen,
   CreditCard,
@@ -11,14 +11,11 @@ import {
   LogOut,
   Mail,
   Settings,
-  Shield,
   ShieldCheck,
-  UserCog,
   Users,
 } from 'lucide-react';
 import { CadefoCrest } from '../components/Layout.tsx';
 import { useAuth, type AdminInfo } from '../lib/authContext.tsx';
-import { signInWithGooglePopup } from '../lib/firebase.ts';
 import { formatDate, formatNaira, usePageMeta } from '../lib/format.ts';
 
 type AdminTab =
@@ -30,20 +27,17 @@ type AdminTab =
   | 'insurance'
   | 'posts'
   | 'messages'
-  | 'settings'
-  | 'users';
+  | 'settings';
 
 export function AdminDashboardPage() {
   usePageMeta('Admin Portal — CADEFO', 'Protected CADEFO administration dashboard.');
 
   const { adminToken, adminInfo, setAdminSession, adminFetch, refreshConfig } = useAuth();
-  const [needsBootstrap, setNeedsBootstrap] = useState(false);
-  const [authLoading, setAuthLoading] = useState(true);
+  const navigate = useNavigate();
   const [authErr, setAuthErr] = useState('');
 
-  // Login / First-run setup forms
+  // Login form
   const [loginForm, setLoginForm] = useState({ email: '', password: '' });
-  const [setupForm, setSetupForm] = useState({ fullName: '', email: '', password: '' });
 
   const [tab, setTab] = useState<AdminTab>('overview');
   const [notice, setNotice] = useState('');
@@ -95,22 +89,7 @@ export function AdminDashboardPage() {
 
   const [messagesList, setMessagesList] = useState<Array<Record<string, unknown>>>([]);
   const [settingsMap, setSettingsMap] = useState<Record<string, string>>({});
-  const [adminUsersList, setAdminUsersList] = useState<Array<Record<string, unknown>>>([]);
-  const [newAdmin, setNewAdmin] = useState({
-    fullName: '',
-    email: '',
-    role: 'editor' as 'super_admin' | 'editor',
-    password: '',
-  });
   const [outboxList, setOutboxList] = useState<Array<Record<string, unknown>>>([]);
-
-  useEffect(() => {
-    fetch('/api/auth/admin/status')
-      .then((r) => r.json())
-      .then((d: { needsBootstrap?: boolean }) => setNeedsBootstrap(Boolean(d.needsBootstrap)))
-      .catch(() => undefined)
-      .finally(() => setAuthLoading(false));
-  }, []);
 
   const loadTabData = useCallback(
     async (activeTab: AdminTab) => {
@@ -150,9 +129,6 @@ export function AdminDashboardPage() {
         ]);
         if (sRes.ok) setSettingsMap(((await sRes.json()) as { settings: Record<string, string> }).settings || {});
         if (oRes.ok) setOutboxList(((await oRes.json()) as { emails: [] }).emails || []);
-      } else if (activeTab === 'users') {
-        const res = await adminFetch('/api/admin/users');
-        if (res.ok) setAdminUsersList(((await res.json()) as { users: [] }).users || []);
       }
     },
     [adminFetch, adminToken, memberSearch],
@@ -163,23 +139,6 @@ export function AdminDashboardPage() {
       void loadTabData(tab);
     }
   }, [adminToken, loadTabData, tab]);
-
-  async function handleBootstrap(e: React.FormEvent) {
-    e.preventDefault();
-    setAuthErr('');
-    const res = await fetch('/api/auth/admin/bootstrap', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(setupForm),
-    });
-    const data = (await res.json()) as { token?: string; admin?: AdminInfo; error?: string };
-    if (!res.ok || !data.token || !data.admin) {
-      setAuthErr(data.error || 'Could not claim Super Admin account.');
-      return;
-    }
-    setNeedsBootstrap(false);
-    setAdminSession(data.token, data.admin);
-  }
 
   async function handleAdminLogin(e: React.FormEvent) {
     e.preventDefault();
@@ -195,27 +154,7 @@ export function AdminDashboardPage() {
       return;
     }
     setAdminSession(data.token, data.admin);
-  }
-
-  async function handleGoogleAdminSignIn() {
-    setAuthErr('');
-    try {
-      const cred = await signInWithGooglePopup();
-      const idToken = await cred.user.getIdToken();
-      const res = await fetch('/api/auth/admin/firebase', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${idToken}` },
-      });
-      const data = (await res.json()) as { token?: string; admin?: AdminInfo; error?: string };
-      if (!res.ok || !data.token || !data.admin) {
-        setAuthErr(data.error || 'Google sign-in is not authorised for admin.');
-        return;
-      }
-      setNeedsBootstrap(false);
-      setAdminSession(data.token, data.admin);
-    } catch (err: unknown) {
-      setAuthErr(err instanceof Error ? err.message : 'Google sign-in cancelled.');
-    }
+    navigate('/admin', { replace: true });
   }
 
   async function downloadProtectedFile(url: string, filename: string) {
@@ -228,14 +167,6 @@ export function AdminDashboardPage() {
     a.download = filename;
     a.click();
     URL.revokeObjectURL(objUrl);
-  }
-
-  if (authLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[#FAF8F3]">
-        <p className="text-sm text-stone-600">Loading Admin Portal...</p>
-      </div>
-    );
   }
 
   if (!adminToken || !adminInfo) {
@@ -258,101 +189,40 @@ export function AdminDashboardPage() {
             </p>
           )}
 
-          {needsBootstrap ? (
-            <form onSubmit={handleBootstrap} className="space-y-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#8F650D]">
-                  First-Run Admin Setup
-                </p>
-                <h1 className="font-serif text-2xl font-semibold text-[#144024] mt-1">
-                  Claim Super Admin Account
-                </h1>
-                <p className="text-xs text-stone-600 mt-1">
-                  Create the initial CADEFO Super Admin credentials. This setup locks automatically
-                  once claimed.
-                </p>
-              </div>
-              <input
-                type="text"
-                required
-                autoComplete="name"
-                placeholder="Full Name"
-                value={setupForm.fullName}
-                onChange={(e) => setSetupForm({ ...setupForm, fullName: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm"
-              />
-              <input
-                type="email"
-                required
-                autoComplete="username"
-                placeholder="Admin Email"
-                value={setupForm.email}
-                onChange={(e) => setSetupForm({ ...setupForm, email: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm"
-              />
-              <input
-                type="password"
-                required
-                minLength={8}
-                autoComplete="new-password"
-                placeholder="Password (min 8 characters)"
-                value={setupForm.password}
-                onChange={(e) => setSetupForm({ ...setupForm, password: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm"
-              />
-              <button
-                type="submit"
-                className="w-full py-3 rounded-lg bg-[#144024] hover:bg-[#0B180F] text-white font-semibold text-sm cursor-pointer"
-              >
-                Create Super Admin & Enter
-              </button>
-            </form>
-          ) : (
-            <form onSubmit={handleAdminLogin} className="space-y-4">
-              <div>
-                <h1 className="font-serif text-2xl font-semibold text-[#144024]">
-                  Staff Sign In
-                </h1>
-                <p className="text-xs text-stone-600 mt-1">
-                  Sign in with your CADEFO Super Admin or Editor credentials.
-                </p>
-              </div>
-              <input
-                type="email"
-                required
-                autoComplete="username"
-                placeholder="Admin Email"
-                value={loginForm.email}
-                onChange={(e) => setLoginForm({ ...loginForm, email: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm"
-              />
-              <input
-                type="password"
-                required
-                autoComplete="current-password"
-                placeholder="Password"
-                value={loginForm.password}
-                onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm"
-              />
-              <button
-                type="submit"
-                className="w-full py-3 rounded-lg bg-[#144024] hover:bg-[#0B180F] text-white font-semibold text-sm cursor-pointer"
-              >
-                Sign In to Admin
-              </button>
-            </form>
-          )}
-
-          <div className="pt-4 border-t border-stone-200">
+          <form onSubmit={handleAdminLogin} className="space-y-4">
+            <div>
+              <h1 className="font-serif text-2xl font-semibold text-[#144024]">
+                Admin Sign In
+              </h1>
+              <p className="text-xs text-stone-600 mt-1">
+                Sign in with the authorised Appwrite administrator credentials.
+              </p>
+            </div>
+            <input
+              type="email"
+              required
+              autoComplete="username"
+              placeholder="Admin Email"
+              value={loginForm.email}
+              onChange={(e) => setLoginForm({ ...loginForm, email: e.target.value })}
+              className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm"
+            />
+            <input
+              type="password"
+              required
+              autoComplete="current-password"
+              placeholder="Password"
+              value={loginForm.password}
+              onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })}
+              className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm"
+            />
             <button
-              type="button"
-              onClick={handleGoogleAdminSignIn}
-              className="w-full py-2.5 rounded-lg border border-stone-300 hover:bg-stone-50 text-stone-800 text-sm font-semibold cursor-pointer"
+              type="submit"
+              className="w-full py-3 rounded-lg bg-[#144024] hover:bg-[#0B180F] text-white font-semibold text-sm cursor-pointer"
             >
-              Sign in with Google Workspace
+              Sign In to Admin
             </button>
-          </div>
+          </form>
         </div>
       </div>
     );
@@ -370,7 +240,6 @@ export function AdminDashboardPage() {
       { id: 'posts', label: 'Blog & News', icon: <BookOpen className="w-4 h-4" /> },
       { id: 'messages', label: 'Messages', icon: <Mail className="w-4 h-4" />, superOnly: true },
       { id: 'settings', label: 'Settings & Emails', icon: <Settings className="w-4 h-4" />, superOnly: true },
-      { id: 'users', label: 'Admin Users', icon: <UserCog className="w-4 h-4" />, superOnly: true },
     ];
 
   return (
@@ -1544,102 +1413,6 @@ export function AdminDashboardPage() {
           </div>
         )}
 
-        {/* 10. ADMIN USERS */}
-        {tab === 'users' && (
-          <div className="space-y-6">
-            <h1 className="font-serif text-3xl font-semibold text-[#144024]">
-              Admin Users & Roles
-            </h1>
-            <form
-              onSubmit={async (e) => {
-                e.preventDefault();
-                const res = await adminFetch('/api/admin/users', {
-                  method: 'POST',
-                  body: JSON.stringify(newAdmin),
-                });
-                if (res.ok) {
-                  setNotice('Administrator added.');
-                  setNewAdmin({ fullName: '', email: '', role: 'editor', password: '' });
-                  void loadTabData('users');
-                }
-              }}
-              className="bg-white border border-[#E5DFD3] rounded-2xl p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end"
-            >
-              <input
-                type="text"
-                required
-                placeholder="Full Name"
-                value={newAdmin.fullName}
-                onChange={(e) => setNewAdmin({ ...newAdmin, fullName: e.target.value })}
-                className="px-3 py-2 rounded-lg border border-stone-300 text-sm"
-              />
-              <input
-                type="email"
-                required
-                placeholder="Email"
-                value={newAdmin.email}
-                onChange={(e) => setNewAdmin({ ...newAdmin, email: e.target.value })}
-                className="px-3 py-2 rounded-lg border border-stone-300 text-sm"
-              />
-              <select
-                value={newAdmin.role}
-                onChange={(e) =>
-                  setNewAdmin({ ...newAdmin, role: e.target.value as 'super_admin' | 'editor' })
-                }
-                className="px-3 py-2 rounded-lg border border-stone-300 text-sm bg-white"
-              >
-                <option value="editor">Editor (Blog & News only)</option>
-                <option value="super_admin">Super Admin (Full access)</option>
-              </select>
-              <input
-                type="password"
-                required
-                minLength={8}
-                placeholder="Password (min 8 chars)"
-                value={newAdmin.password}
-                onChange={(e) => setNewAdmin({ ...newAdmin, password: e.target.value })}
-                className="px-3 py-2 rounded-lg border border-stone-300 text-sm"
-              />
-              <button
-                type="submit"
-                className="px-4 py-2 rounded-lg bg-[#144024] text-white text-sm font-semibold cursor-pointer"
-              >
-                Add Admin
-              </button>
-            </form>
-
-            <div className="bg-white border border-[#E5DFD3] rounded-2xl p-6 divide-y divide-stone-100">
-              {adminUsersList.map((u) => {
-                const id = Number(u['id']);
-                return (
-                  <div key={id} className="py-3 flex items-center justify-between text-sm">
-                    <div className="flex items-center gap-3">
-                      <Shield className="w-4 h-4 text-[#8F650D]" />
-                      <div>
-                        <p className="font-semibold text-[#144024]">{String(u['fullName'])}</p>
-                        <p className="text-xs text-stone-500">
-                          {String(u['email'])} · {String(u['role'])}
-                        </p>
-                      </div>
-                    </div>
-                    {id !== adminInfo.id && (
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          await adminFetch(`/api/admin/users/${id}`, { method: 'DELETE' });
-                          void loadTabData('users');
-                        }}
-                        className="text-xs font-semibold text-red-700 cursor-pointer"
-                      >
-                        Remove
-                      </button>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
       </main>
     </div>
   );

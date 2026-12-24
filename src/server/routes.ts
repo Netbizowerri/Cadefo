@@ -4,10 +4,10 @@ import path from 'node:path';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import { and, desc, eq, ilike, or, sql } from 'drizzle-orm';
 import multer from 'multer';
+import { Account, Client } from 'node-appwrite';
 import { z } from 'zod';
 import { db } from '../db/index.ts';
 import {
-  adminUsers,
   auditLog,
   bookshopWaitlist,
   chaplainApplications,
@@ -21,8 +21,12 @@ import {
   posts,
   referralRewards,
 } from '../db/schema.ts';
-import { adminAuth } from '../lib/firebase-admin.ts';
-import { getActiveBackend, isAppwriteConfigured } from './appwrite/config.ts';
+import {
+  getActiveBackend,
+  getAppwriteClients,
+  getAppwriteEnv,
+  isAppwriteConfigured,
+} from './appwrite/config.ts';
 import { generateMemberEbookPdf } from './ebook.ts';
 import { sendTransactionalEmail } from './email.ts';
 import {
@@ -32,8 +36,6 @@ import {
 } from './membershipService.ts';
 import {
   ensureSeeded,
-  formatAdminKey,
-  isFirstRunAdminBootstrapNeeded,
   normalizeMembershipNumber,
 } from './seed.ts';
 import {
@@ -51,7 +53,9 @@ import {
 import {
   UPLOAD_ROOT,
   formatNairaFromKobo,
+  getConfiguredAdminAppwriteUserId,
   hashPassword,
+  isSessionSecretConfigured,
   rateLimit,
   resolveSafeUploadPath,
   sanitizeUrl,
@@ -129,46 +133,30 @@ interface AuthedRequest extends Request {
   rawBody?: Buffer;
 }
 
-async function resolveBearerSession(req: AuthedRequest): Promise<SessionClaims | null> {
+function resolveBearerSession(req: AuthedRequest): SessionClaims | null {
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith('Bearer ')) return null;
   const token = authHeader.slice('Bearer '.length).trim();
   if (!token) return null;
 
-  const localClaims = verifySessionToken(token);
-  if (localClaims) return localClaims;
+  const claims = verifySessionToken(token);
+  if (!claims) return null;
 
-  // Fallback: verify Firebase ID token if signed in via Google
-  try {
-    const decoded = await adminAuth.verifyIdToken(token);
-    const email = (decoded.email || '').toLowerCase();
-    if (!email) return null;
-    const [adminRow] = await db
-      .select()
-      .from(adminUsers)
-      .where(or(eq(adminUsers.firebaseUid, decoded.uid), eq(adminUsers.email, email)))
-      .limit(1);
-    if (adminRow) {
-      return {
-        sub: String(adminRow.id),
-        kind: 'admin',
-        role: adminRow.role === 'super_admin' ? 'super_admin' : 'editor',
-        email: adminRow.email,
-        exp: Math.floor(Date.now() / 1000) + 3600,
-      };
-    }
-  } catch {
-    return null;
+  if (claims.kind === 'admin') {
+    const adminAppwriteUserId = getConfiguredAdminAppwriteUserId();
+    if (!adminAppwriteUserId || !isSessionSecretConfigured()) return null;
+    if (claims.sub !== adminAppwriteUserId) return null;
   }
-  return null;
+
+  return claims;
 }
 
-async function requireMemberAuth(
+function requireMemberAuth(
   req: AuthedRequest,
   res: Response,
   next: NextFunction,
-): Promise<void> {
-  const session = await resolveBearerSession(req);
+): void {
+  const session = resolveBearerSession(req);
   if (!session || session.kind !== 'member') {
     res.status(401).json({ error: 'Please log in with your Membership Number to continue.' });
     return;
@@ -177,13 +165,20 @@ async function requireMemberAuth(
   next();
 }
 
-async function requireAdminAuth(
+function requireAdminAuth(
   req: AuthedRequest,
   res: Response,
   next: NextFunction,
-): Promise<void> {
-  const session = await resolveBearerSession(req);
-  if (!session || session.kind !== 'admin') {
+): void {
+  const adminAppwriteUserId = getConfiguredAdminAppwriteUserId();
+  const session = resolveBearerSession(req);
+  if (
+    !adminAppwriteUserId ||
+    !isSessionSecretConfigured() ||
+    !session ||
+    session.kind !== 'admin' ||
+    session.sub !== adminAppwriteUserId
+  ) {
     res.status(401).json({ error: 'Admin authentication required.' });
     return;
   }
@@ -1213,7 +1208,7 @@ export function createApiRouter() {
   });
 
   router.get('/payments/:id/receipt', async (req: AuthedRequest, res) => {
-    const session = await resolveBearerSession(req);
+    const session = resolveBearerSession(req);
     if (!session) {
       res.status(401).json({ error: 'Authentication required.' });
       return;
@@ -1416,7 +1411,7 @@ export function createApiRouter() {
   });
 
   router.get('/uploads/insurance-claims/:filename', async (req: AuthedRequest, res) => {
-    const session = await resolveBearerSession(req);
+    const session = resolveBearerSession(req);
     if (!session) {
       res.status(401).json({ error: 'Authentication required to view claim documents.' });
       return;
@@ -1444,72 +1439,7 @@ export function createApiRouter() {
     res.sendFile(safePath);
   });
 
-  // ── Admin Authentication & First-Run Bootstrap ──────────────────────────────
-  router.get('/auth/admin/status', async (_req, res) => {
-    const needsBootstrap = await isFirstRunAdminBootstrapNeeded();
-    const passcodeConfigured = Boolean(process.env['ADMIN_PASSCODE']?.trim());
-    res.json({ needsBootstrap, passcodeConfigured });
-  });
-
-  router.post('/auth/admin/bootstrap', rateLimit(5, 15 * 60 * 1000), async (req, res) => {
-    const needed = await isFirstRunAdminBootstrapNeeded();
-    if (!needed) {
-      res.status(403).json({
-        error: 'Admin setup has already been claimed or is managed by environment secret.',
-      });
-      return;
-    }
-
-    const schema = z.object({
-      fullName: z.string().min(2).max(120),
-      email: z.string().email().max(160),
-      password: z.string().min(8).max(120),
-    });
-    const parsed = schema.safeParse(req.body);
-    if (!parsed.success) {
-      res.status(400).json({ error: 'Enter full name, valid email, and password (min 8 characters).' });
-      return;
-    }
-
-    const passwordHash = hashPassword(parsed.data.password);
-    const cleanEmail = formatAdminKey(parsed.data.email);
-
-    const [created] = await db
-      .insert(adminUsers)
-      .values({
-        email: cleanEmail,
-        fullName: parsed.data.fullName.trim(),
-        passwordHash,
-        role: 'super_admin',
-      })
-      .returning();
-
-    await db.insert(auditLog).values({
-      actor: cleanEmail,
-      action: 'admin_bootstrap_claimed',
-      entity: 'admin_users',
-      entityId: String(created.id),
-      details: 'Initial Super Admin account claimed.',
-    });
-
-    const token = signSessionToken({
-      sub: String(created.id),
-      kind: 'admin',
-      role: 'super_admin',
-      email: created.email,
-    });
-
-    res.status(201).json({
-      token,
-      admin: {
-        id: created.id,
-        email: created.email,
-        fullName: created.fullName,
-        role: created.role,
-      },
-    });
-  });
-
+  // ── Single Appwrite Admin Authentication ───────────────────────────────────
   router.post('/auth/admin/login', rateLimit(15, 15 * 60 * 1000), async (req, res) => {
     const schema = z.object({
       email: z.string().email().max(160),
@@ -1521,133 +1451,93 @@ export function createApiRouter() {
       return;
     }
 
-    const cleanEmail = formatAdminKey(parsed.data.email);
-    const envPasscode = process.env['ADMIN_PASSCODE']?.trim();
-
-    if (envPasscode && envPasscode.length > 0 && parsed.data.password === envPasscode) {
-      const [existing] = await db
-        .select()
-        .from(adminUsers)
-        .where(eq(adminUsers.email, cleanEmail))
-        .limit(1);
-      const role = existing?.role === 'editor' ? 'editor' : 'super_admin';
-      const token = signSessionToken({
-        sub: existing ? String(existing.id) : 'env-admin',
-        kind: 'admin',
-        role,
-        email: cleanEmail,
-      });
-      res.json({
-        token,
-        admin: {
-          id: existing?.id ?? 0,
-          email: cleanEmail,
-          fullName: existing?.fullName ?? 'CADEFO Administrator',
-          role,
-        },
-      });
+    const adminAppwriteUserId = getConfiguredAdminAppwriteUserId();
+    if (
+      !adminAppwriteUserId ||
+      !isSessionSecretConfigured() ||
+      !isAppwriteConfigured()
+    ) {
+      res.status(503).json({ error: 'Admin authentication is not configured.' });
       return;
     }
 
-    const [adminRow] = await db
-      .select()
-      .from(adminUsers)
-      .where(eq(adminUsers.email, cleanEmail))
-      .limit(1);
+    const cleanEmail = parsed.data.email.trim().toLowerCase();
+    let tempSession: { sessionId: string; userId: string } | null = null;
+    let loginPayload: {
+      token: string;
+      admin: { id: string; email: string; fullName: string; role: 'super_admin' };
+    } | null = null;
+    let invalidCredentials = false;
 
-    if (!adminRow || !adminRow.passwordHash || !verifyPassword(parsed.data.password, adminRow.passwordHash)) {
+    try {
+      const env = getAppwriteEnv();
+      const tempClient = new Client()
+        .setEndpoint(env.endpoint)
+        .setProject(env.projectId);
+      const tempAccount = new Account(tempClient);
+      const appwriteSession = await tempAccount.createEmailPasswordSession({
+        email: cleanEmail,
+        password: parsed.data.password,
+      });
+
+      tempSession = {
+        sessionId: appwriteSession.$id,
+        userId: appwriteSession.userId,
+      };
+
+      if (appwriteSession.userId !== adminAppwriteUserId) {
+        invalidCredentials = true;
+      } else {
+        let adminEmail = cleanEmail;
+        let fullName = 'CADEFO Administrator';
+        try {
+          const { users } = getAppwriteClients();
+          const adminUser = await users.get({ userId: adminAppwriteUserId });
+          if (adminUser.email?.trim()) adminEmail = adminUser.email.trim().toLowerCase();
+          if (adminUser.name?.trim()) fullName = adminUser.name.trim();
+        } catch (profileError) {
+          console.error('Admin profile lookup failed:', profileError);
+        }
+
+        const token = signSessionToken({
+          sub: adminAppwriteUserId,
+          kind: 'admin',
+          role: 'super_admin',
+          email: adminEmail,
+        });
+
+        loginPayload = {
+          token,
+          admin: {
+            id: adminAppwriteUserId,
+            email: adminEmail,
+            fullName,
+            role: 'super_admin',
+          },
+        };
+      }
+    } catch {
+      invalidCredentials = true;
+    } finally {
+      if (tempSession) {
+        try {
+          const { users } = getAppwriteClients();
+          await users.deleteSession({
+            userId: tempSession.userId,
+            sessionId: tempSession.sessionId,
+          });
+        } catch (cleanupError) {
+          console.error('Failed to delete temporary Appwrite admin session:', cleanupError);
+        }
+      }
+    }
+
+    if (invalidCredentials || !loginPayload) {
       res.status(401).json({ error: 'Invalid admin credentials.' });
       return;
     }
 
-    const role = adminRow.role === 'super_admin' ? 'super_admin' : 'editor';
-    const token = signSessionToken({
-      sub: String(adminRow.id),
-      kind: 'admin',
-      role,
-      email: adminRow.email,
-    });
-
-    res.json({
-      token,
-      admin: {
-        id: adminRow.id,
-        email: adminRow.email,
-        fullName: adminRow.fullName,
-        role,
-      },
-    });
-  });
-
-  router.post('/auth/admin/firebase', async (req, res) => {
-    const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      res.status(401).json({ error: 'Missing Firebase token.' });
-      return;
-    }
-    const idToken = authHeader.slice('Bearer '.length).trim();
-    try {
-      const decoded = await adminAuth.verifyIdToken(idToken);
-      const email = formatAdminKey(decoded.email || '');
-      if (!email) {
-        res.status(401).json({ error: 'Google account has no email.' });
-        return;
-      }
-
-      const existingAdmins = await db.select().from(adminUsers);
-      let adminRow = existingAdmins.find(
-        (a) => a.firebaseUid === decoded.uid || a.email === email,
-      );
-
-      // If no admins exist yet and ADMIN_PASSCODE is unset, claim first Google sign-in as super_admin
-      if (!adminRow && existingAdmins.length === 0 && !process.env['ADMIN_PASSCODE']?.trim()) {
-        const [created] = await db
-          .insert(adminUsers)
-          .values({
-            email,
-            fullName: decoded.name || 'CADEFO Super Admin',
-            firebaseUid: decoded.uid,
-            role: 'super_admin',
-          })
-          .returning();
-        adminRow = created;
-      }
-
-      if (!adminRow) {
-        res.status(403).json({
-          error: 'This Google account is not registered as a CADEFO administrator.',
-        });
-        return;
-      }
-
-      if (!adminRow.firebaseUid) {
-        await db
-          .update(adminUsers)
-          .set({ firebaseUid: decoded.uid })
-          .where(eq(adminUsers.id, adminRow.id));
-      }
-
-      const role = adminRow.role === 'super_admin' ? 'super_admin' : 'editor';
-      const token = signSessionToken({
-        sub: String(adminRow.id),
-        kind: 'admin',
-        role,
-        email: adminRow.email,
-      });
-
-      res.json({
-        token,
-        admin: {
-          id: adminRow.id,
-          email: adminRow.email,
-          fullName: adminRow.fullName,
-          role,
-        },
-      });
-    } catch (error) {
-      console.error('Firebase admin auth error:', error);
-      res.status(401).json({ error: 'Invalid Firebase credential.' });
-    }
+    res.json(loginPayload);
   });
 
   // ── Admin Dashboard Modules ─────────────────────────────────────────────────
@@ -2410,88 +2300,7 @@ export function createApiRouter() {
     res.json({ ok: true, settings: await getSettingsMapUnified() });
   });
 
-  // Admin: Admin Users & Outbox
-  router.get('/admin/users', requireAdminAuth, requireSuperAdmin, async (_req, res) => {
-    const rows = await db
-      .select({
-        id: adminUsers.id,
-        email: adminUsers.email,
-        fullName: adminUsers.fullName,
-        role: adminUsers.role,
-        createdAt: adminUsers.createdAt,
-      })
-      .from(adminUsers)
-      .orderBy(desc(adminUsers.createdAt));
-    res.json({ users: rows });
-  });
-
-  router.post('/admin/users', requireAdminAuth, requireSuperAdmin, async (req: AuthedRequest, res) => {
-    const schema = z.object({
-      email: z.string().email().max(160),
-      fullName: z.string().min(2).max(120),
-      role: z.enum(['super_admin', 'editor']),
-      password: z.string().min(8).max(120),
-    });
-    const parsed = schema.safeParse(req.body);
-    if (!parsed.success) {
-      res.status(400).json({ error: 'Valid name, email, role, and password (min 8 chars) required.' });
-      return;
-    }
-
-    const cleanEmail = formatAdminKey(parsed.data.email);
-    const [created] = await db
-      .insert(adminUsers)
-      .values({
-        email: cleanEmail,
-        fullName: parsed.data.fullName.trim(),
-        role: parsed.data.role,
-        passwordHash: hashPassword(parsed.data.password),
-      })
-      .returning({
-        id: adminUsers.id,
-        email: adminUsers.email,
-        fullName: adminUsers.fullName,
-        role: adminUsers.role,
-        createdAt: adminUsers.createdAt,
-      });
-
-    await db.insert(auditLog).values({
-      actor: req.session!.email,
-      action: 'admin_user_created',
-      entity: 'admin_users',
-      entityId: String(created.id),
-      details: `Added ${created.role}: ${created.email}`,
-    });
-
-    res.status(201).json({ user: created });
-  });
-
-  router.delete('/admin/users/:id', requireAdminAuth, requireSuperAdmin, async (req: AuthedRequest, res) => {
-    const id = Number(req.params['id']);
-    if (String(id) === req.session!.sub) {
-      res.status(400).json({ error: 'You cannot remove your own active administrator account.' });
-      return;
-    }
-    // Prevent deleting the last remaining super_admin
-    const adminToDelete = await db
-      .select({ id: adminUsers.id, role: adminUsers.role })
-      .from(adminUsers)
-      .where(eq(adminUsers.id, id))
-      .limit(1);
-    if (adminToDelete.length > 0 && adminToDelete[0].role === 'super_admin') {
-      const superAdminCount = await db
-        .select({ id: adminUsers.id })
-        .from(adminUsers)
-        .where(eq(adminUsers.role, 'super_admin'));
-      if (superAdminCount.length <= 1) {
-        res.status(400).json({ error: 'Cannot delete the last remaining Super Admin account.' });
-        return;
-      }
-    }
-    await db.delete(adminUsers).where(eq(adminUsers.id, id));
-    res.json({ ok: true });
-  });
-
+  // Admin: Outbox
   router.get('/admin/outbox', requireAdminAuth, requireSuperAdmin, async (_req, res) => {
     const rows = await db.select().from(emailOutbox).orderBy(desc(emailOutbox.createdAt)).limit(50);
     res.json({ emails: rows });

@@ -18,7 +18,7 @@ export interface PublicConfig {
 }
 
 export interface AdminInfo {
-  id: number;
+  id: string;
   email: string;
   fullName: string;
   role: 'super_admin' | 'editor';

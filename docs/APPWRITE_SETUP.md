@@ -27,11 +27,15 @@ APPWRITE_DATABASE_ID=cadefo_db
 APPWRITE_CHAPLAIN_CVS_BUCKET_ID=chaplain_cvs
 APPWRITE_CLAIM_DOCS_BUCKET_ID=insurance_claims
 APPWRITE_EBOOK_BUCKET_ID=ebooks
+SESSION_SECRET=<random-secret-at-least-16-chars>
+ADMIN_APPWRITE_USER_ID=<appwrite-auth-user-id>
 
 VITE_APPWRITE_ENDPOINT=https://<region>.cloud.appwrite.io/v1
 VITE_APPWRITE_PROJECT_ID=<your-project-id>
 VITE_APPWRITE_DATABASE_ID=cadefo_db
 ```
+
+Create the single administrator in **Appwrite → Auth → Users** with an email and password, then set `ADMIN_APPWRITE_USER_ID` to that user's ID. The admin signs in at `/adminlogin` using those Appwrite credentials. The server API key needs Auth `users.read`/`users.write` permissions to read the admin profile and delete the temporary Appwrite session created during login.
 
 ## 4. Provision Database, Collections & Private Buckets
 Run the idempotent setup script once after configuring the variables above:
@@ -42,6 +46,6 @@ npm run appwrite:setup
 
 This creates:
 - Database: `cadefo_db`
-- **15 Collections:** `counters`, `members`, `payments`, `fee_ledger`, `referral_rewards`, `settings`, `chaplain_applications`, `insurance_members`, `insurance_claims`, `posts`, `contact_messages`, `bookshop_waitlist`, `admin_users`, `audit_log`, `email_outbox` (with unique/key indexes; public read enabled **only** on `posts`, all others locked to server API key)
+- **14 Collections:** `counters`, `members`, `payments`, `fee_ledger`, `referral_rewards`, `settings`, `chaplain_applications`, `insurance_members`, `insurance_claims`, `posts`, `contact_messages`, `bookshop_waitlist`, `audit_log`, `email_outbox` (with unique/key indexes; public read enabled **only** on `posts`, all others locked to server API key)
 - **3 Private Encrypted Buckets:** `chaplain_cvs` (PDF, 5 MB), `insurance_claims` (PDF/JPG/PNG, 5 MB), `ebooks` (PDF, 20 MB)
 - Initial `membership_number_seq` counter (`0`) and default foundation settings

@@ -1,7 +1,6 @@
-import { eq, sql } from 'drizzle-orm';
+import { sql } from 'drizzle-orm';
 import { db } from '../db/index.ts';
 import {
-  adminUsers,
   feeLedger,
   members,
   payments,
@@ -322,10 +321,6 @@ async function runSeed(): Promise<void> {
 
     void p1;
   }
-
-  // Ensure settings map doesn't leave admin_users broken if ADMIN_PASSCODE isn't set
-  const existingAdmins = await db.select({ id: adminUsers.id }).from(adminUsers).limit(1);
-  void existingAdmins;
 }
 
 export async function getSettingsMap(): Promise<Record<string, string>> {
@@ -338,31 +333,10 @@ export async function getSettingsMap(): Promise<Record<string, string>> {
   return map;
 }
 
-export async function isFirstRunAdminBootstrapNeeded(): Promise<boolean> {
-  if (process.env['ADMIN_PASSCODE'] && process.env['ADMIN_PASSCODE'].trim().length > 0) {
-    return false;
-  }
-  const admins = await db.select({ id: adminUsers.id }).from(adminUsers).limit(1);
-  return admins.length === 0;
-}
-
 export function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
 export function normalizeMembershipNumber(input: string): string {
   return input.trim().toUpperCase();
-}
-
-export function formatAdminKey(email: string): string {
-  return email.trim().toLowerCase();
-}
-
-export async function verifyAdminByEmail(email: string) {
-  const rows = await db
-    .select()
-    .from(adminUsers)
-    .where(eq(adminUsers.email, formatAdminKey(email)))
-    .limit(1);
-  return rows[0] ?? null;
 }

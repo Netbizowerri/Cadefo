@@ -5,7 +5,6 @@ import {
   payments,
   feeLedger,
   referralRewards,
-  adminUsers,
   auditLog,
   emailOutbox,
   chaplainApplications,
@@ -38,7 +37,6 @@ export type MemberRow = typeof members.$inferSelect;
 export type PaymentRow = typeof payments.$inferSelect;
 export type FeeLedgerRow = typeof feeLedger.$inferSelect;
 export type ReferralRewardRow = typeof referralRewards.$inferSelect;
-export type AdminUserRow = typeof adminUsers.$inferSelect;
 export type AuditLogRow = typeof auditLog.$inferSelect;
 export type EmailOutboxRow = typeof emailOutbox.$inferSelect;
 export type ChaplainApplicationRow = typeof chaplainApplications.$inferSelect;

@@ -4,6 +4,16 @@ import type { Request, Response, NextFunction } from 'express';
 
 const EPHEMERAL_FALLBACK_SECRET = crypto.randomBytes(32).toString('hex');
 
+export function isSessionSecretConfigured(): boolean {
+  const envSecret = process.env['SESSION_SECRET'];
+  return Boolean(envSecret && envSecret.trim().length >= 16);
+}
+
+export function getConfiguredAdminAppwriteUserId(): string | null {
+  const adminUserId = process.env['ADMIN_APPWRITE_USER_ID']?.trim();
+  return adminUserId && adminUserId.length > 0 ? adminUserId : null;
+}
+
 function getSigningSecret(): string {
   const envSecret = process.env['SESSION_SECRET'];
   return envSecret && envSecret.trim().length >= 16 ? envSecret.trim() : EPHEMERAL_FALLBACK_SECRET;

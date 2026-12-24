@@ -201,16 +201,6 @@ export const bookshopWaitlist = pgTable('bookshop_waitlist', {
   createdAt: timestamp('created_at').defaultNow().notNull(),
 });
 
-export const adminUsers = pgTable('admin_users', {
-  id: serial('id').primaryKey(),
-  email: text('email').notNull().unique(),
-  fullName: text('full_name').notNull(),
-  firebaseUid: text('firebase_uid').unique(),
-  passwordHash: text('password_hash'),
-  role: text('role').notNull().default('editor'), // super_admin | editor
-  createdAt: timestamp('created_at').defaultNow().notNull(),
-});
-
 export const auditLog = pgTable('audit_log', {
   id: serial('id').primaryKey(),
   actor: text('actor').notNull(),
