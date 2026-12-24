@@ -10,6 +10,7 @@ import {
   settings,
 } from '../db/schema.ts';
 import { hashPassword } from './security.ts';
+import { getSettingsMapUnified } from './db/unified.ts';
 
 let seedPromise: Promise<void> | null = null;
 
@@ -329,10 +330,10 @@ async function runSeed(): Promise<void> {
 
 export async function getSettingsMap(): Promise<Record<string, string>> {
   await ensureSeeded();
-  const rows = await db.select().from(settings);
+  const dbMap = await getSettingsMapUnified();
   const map: Record<string, string> = { ...DEFAULT_SETTINGS };
-  for (const row of rows) {
-    map[row.key] = row.value;
+  for (const [key, value] of Object.entries(dbMap)) {
+    map[key] = value;
   }
   return map;
 }

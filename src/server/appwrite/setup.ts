@@ -459,46 +459,33 @@ async function runSetup() {
   }
 
   // Provision private Storage buckets (server-side API key access only)
-  const bucketDefs = [
-    {
-      id: buckets.chaplainCvs,
-      name: 'Chaplain Application CVs',
-      maxBytes: 5 * 1024 * 1024,
-      extensions: ['pdf'],
-    },
-    {
-      id: buckets.claimDocs,
-      name: 'Insurance Claim Documents',
-      maxBytes: 5 * 1024 * 1024,
-      extensions: ['pdf', 'jpg', 'jpeg', 'png'],
-    },
-    {
-      id: buckets.ebooks,
-      name: 'CADEFO Welcome E-Books',
-      maxBytes: 20 * 1024 * 1024,
-      extensions: ['pdf'],
-    },
+  // Deduplicate bucket IDs: only ONE bucket is created when IDs are the same.
+  const allBucketIds = [
+    buckets.chaplainCvs,
+    buckets.claimDocs,
+    buckets.ebooks,
   ];
+  const uniqueBucketIds = [...new Set(allBucketIds.filter(Boolean))];
 
-  for (const b of bucketDefs) {
+  for (const bucketId of uniqueBucketIds) {
     try {
-      await storage.getBucket({ bucketId: b.id });
-      console.log(`- Bucket "${b.id}" already exists.`);
+      await storage.getBucket({ bucketId });
+      console.log(`- Bucket "${bucketId}" already exists.`);
     } catch (err) {
       if (isNotFoundError(err)) {
         await storage.createBucket({
-          bucketId: b.id,
-          name: b.name,
+          bucketId,
+          name: `CADEFO Storage — ${bucketId}`,
           permissions: [],
           fileSecurity: false,
           enabled: true,
-          maximumFileSize: b.maxBytes,
-          allowedFileExtensions: b.extensions,
+          maximumFileSize: 20 * 1024 * 1024,
+          allowedFileExtensions: ['pdf', 'jpg', 'jpeg', 'png'],
           compression: Compression.Gzip,
           encryption: true,
           antivirus: true,
         });
-        console.log(`- Created private bucket "${b.id}".`);
+        console.log(`- Created private bucket "${bucketId}".`);
       } else {
         throw err;
       }

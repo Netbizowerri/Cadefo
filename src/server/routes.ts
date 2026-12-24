@@ -34,10 +34,14 @@ import {
 import {
   ensureSeeded,
   formatAdminKey,
-  getSettingsMap,
   isFirstRunAdminBootstrapNeeded,
   normalizeMembershipNumber,
 } from './seed.ts';
+import {
+  getSettingsMapUnified,
+  getPublishedPostsUnified,
+  getPostBySlugUnified,
+} from './db/unified.ts';
 import {
   UPLOAD_ROOT,
   formatNairaFromKobo,
@@ -212,7 +216,7 @@ export function createApiRouter() {
   });
 
   router.get('/public/config', async (_req, res) => {
-    const s = await getSettingsMap();
+    const s = await getSettingsMapUnified();
     res.json({
       membershipFeeKobo: Number(s['membership_fee_kobo'] || '100000'),
       referralRatePercent: Number(s['referral_rate_percent'] || '20'),
@@ -265,33 +269,21 @@ export function createApiRouter() {
     const limit = Math.min(20, Math.max(1, Number(req.query['limit'] || '9')));
     const offset = (page - 1) * limit;
 
-    const filters = [eq(posts.status, 'published')];
-    if (category && category !== 'All') {
-      filters.push(eq(posts.category, category));
-    }
-    if (search) {
-      filters.push(
-        or(ilike(posts.title, `%${search}%`), ilike(posts.excerpt, `%${search}%`))!,
-      );
-    }
+    const rows = await getPublishedPostsUnified({ category, limit, offset });
 
-    const rows = await db
-      .select()
-      .from(posts)
-      .where(and(...filters))
-      .orderBy(desc(posts.publishedAt), desc(posts.createdAt))
-      .limit(limit)
-      .offset(offset);
+    const filtered = search
+      ? rows.filter(
+          (p) =>
+            String(p.title || '').toLowerCase().includes(search.toLowerCase()) ||
+            String(p.excerpt || '').toLowerCase().includes(search.toLowerCase()),
+        )
+      : rows;
 
-    const countResult = await db
-      .select({ count: sql<number>`count(*)::int` })
-      .from(posts)
-      .where(and(...filters));
-
-    const total = countResult[0]?.count ?? 0;
+    const total = filtered.length;
+    const paginated = filtered.slice(offset, offset + limit);
 
     res.json({
-      posts: rows,
+      posts: paginated,
       pagination: {
         page,
         limit,
@@ -303,11 +295,7 @@ export function createApiRouter() {
 
   router.get('/posts/:slug', async (req, res) => {
     const slug = String(req.params['slug'] || '').trim();
-    const [post] = await db
-      .select()
-      .from(posts)
-      .where(and(eq(posts.slug, slug), eq(posts.status, 'published')))
-      .limit(1);
+    const post = await getPostBySlugUnified(slug);
 
     if (!post) {
       res.status(404).json({ error: 'Article not found.' });
@@ -355,7 +343,7 @@ export function createApiRouter() {
       })
       .returning();
 
-    const s = await getSettingsMap();
+    const s = await getSettingsMapUnified();
     await sendTransactionalEmail({
       to: s['contact_email'] || 'secretariat@cadefo.org',
       subject: `[CADEFO Contact] ${parsed.data.subject}`,
@@ -455,7 +443,7 @@ export function createApiRouter() {
         })
         .returning();
 
-      const s = await getSettingsMap();
+      const s = await getSettingsMapUnified();
       await sendTransactionalEmail({
         to: created.email,
         subject: 'CADEFO Chaplaincy Application Received',
@@ -553,7 +541,7 @@ export function createApiRouter() {
       }
     }
 
-    const s = await getSettingsMap();
+    const s = await getSettingsMapUnified();
     const feeKobo = Number(s['membership_fee_kobo'] || '100000');
     const passwordHash = hashPassword(parsed.data.password);
 
@@ -982,7 +970,7 @@ export function createApiRouter() {
       .where(eq(feeLedger.memberId, member.id))
       .orderBy(desc(feeLedger.createdAt));
 
-    const s = await getSettingsMap();
+    const s = await getSettingsMapUnified();
     const annualFeeKobo = Number(s['membership_fee_kobo'] || '100000');
 
     const totalDueFromLedger = ledgerRows.reduce(
@@ -1158,7 +1146,7 @@ export function createApiRouter() {
       return;
     }
 
-    const s = await getSettingsMap();
+    const s = await getSettingsMapUnified();
     const feeKobo = Number(s['membership_fee_kobo'] || '100000');
     const reference = `CADEFO-REN-${Date.now()}-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
 
@@ -2391,7 +2379,7 @@ export function createApiRouter() {
 
   // Admin: Settings
   router.get('/admin/settings', requireAdminAuth, requireSuperAdmin, async (_req, res) => {
-    const map = await getSettingsMap();
+    const map = await getSettingsMapUnified();
     res.json({ settings: map });
   });
 
@@ -2421,7 +2409,7 @@ export function createApiRouter() {
       details: 'Updated foundation configuration and templates.',
     });
 
-    res.json({ ok: true, settings: await getSettingsMap() });
+    res.json({ ok: true, settings: await getSettingsMapUnified() });
   });
 
   // Admin: Admin Users & Outbox
@@ -2515,12 +2503,11 @@ export function createApiRouter() {
   router.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     console.error('API Error:', err);
     const message = err instanceof Error ? err.message : 'An unexpected error occurred.';
-    // Multer errors and validation errors are 400; unexpected server errors are 500
-    const statusCode = err instanceof Error && (err.message.includes('Multer') || err.message.includes('must be'))
-      ? 400
-      : 500;
+    // Multer errors are 400; unexpected server errors are 500
+    const statusCode = err instanceof multer.MulterError ? 400 : 500;
     res.status(statusCode).json({ error: message });
   });
 
   return router;
 }
+

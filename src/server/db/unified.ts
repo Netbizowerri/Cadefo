@@ -1,5 +1,5 @@
 import { eq, and, or, ilike, desc, sql, type SQL } from 'drizzle-orm';
-import { db } from './index.ts';
+import { db } from '../../db/index.ts';
 import {
   members,
   payments,
@@ -15,12 +15,12 @@ import {
   contactMessages,
   bookshopWaitlist,
   settings,
-} from '../db/schema.ts';
+} from '../../db/schema.ts';
 import {
   getActiveBackend,
   getAppwriteClients,
   APPWRITE_COLLECTIONS,
-} from '../server/appwrite/config.ts';
+} from '../appwrite/config.ts';
 import {
   nextMembershipNumberAppwrite,
   getSettingsMapAppwrite,
@@ -31,7 +31,7 @@ import {
   getPostBySlugAppwrite,
   uploadBufferToAppwriteBucket,
   downloadBufferFromAppwriteBucket,
-} from '../server/appwrite/repository.ts';
+} from '../appwrite/repository.ts';
 import { ID, Query } from 'node-appwrite';
 import type { Models } from 'node-appwrite';
 
@@ -67,7 +67,7 @@ async function appwriteList<T extends Models.Document>(
   const res = await databases.listDocuments<T>({
     databaseId,
     collectionId,
-    queries: [...queries, Query.limit(limit)],
+    queries: [...(queries as string[]), Query.limit(limit) as unknown as string],
   });
   return res.documents.map(appwriteDocToPlain);
 }
@@ -89,7 +89,7 @@ async function appwriteCreate<T extends Models.Document>(
     databaseId,
     collectionId,
     documentId: ID.unique(),
-    data,
+    data: data as unknown as any,
   });
   return appwriteDocToPlain(doc);
 }
@@ -104,7 +104,7 @@ async function appwriteUpdate<T extends Models.Document>(
     databaseId,
     collectionId,
     documentId,
-    data,
+    data: data as unknown as any,
   });
   return appwriteDocToPlain(doc);
 }
@@ -112,4 +112,68 @@ async function appwriteUpdate<T extends Models.Document>(
 async function appwriteDelete(collectionId: string, documentId: string) {
   const { databases, databaseId } = getAppwriteClients();
   await databases.deleteDocument({ databaseId, collectionId, documentId });
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// SETTINGS — unified (Appwrite when DATABASE_BACKEND=appwrite, Drizzle otherwise)
+// ═════════════════════════════════════════════════════════════════════════════
+
+export async function getSettingsMapUnified(): Promise<Record<string, string>> {
+  if (useAppwrite()) {
+    return getSettingsMapAppwrite();
+  }
+  const rows = await db.select().from(settings);
+  const map: Record<string, string> = {};
+  for (const row of rows) {
+    map[row.key] = row.value;
+  }
+  return map;
+}
+
+export async function setSettingUnified(key: string, value: string): Promise<void> {
+  if (useAppwrite()) {
+    await setSettingAppwrite(key, value);
+    return;
+  }
+  await db.insert(settings).values({ key, value }).onConflictDoNothing({ target: settings.key });
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// PUBLIC POSTS — unified (Appwrite when DATABASE_BACKEND=appwrite, Drizzle otherwise)
+// ═════════════════════════════════════════════════════════════════════════════
+
+export async function getPublishedPostsUnified(opts?: {
+  category?: string;
+  limit?: number;
+  offset?: number;
+}): Promise<PostRow[]> {
+  if (useAppwrite()) {
+    return (await listPublishedPostsAppwrite({
+      category: opts?.category,
+      limit: opts?.limit,
+    })) as unknown as PostRow[];
+  }
+  const filters = [eq(posts.status, 'published')];
+  if (opts?.category && opts.category !== 'All') {
+    filters.push(eq(posts.category, opts.category));
+  }
+  return db
+    .select()
+    .from(posts)
+    .where(and(...filters))
+    .orderBy(desc(posts.publishedAt), desc(posts.createdAt))
+    .limit(opts?.limit ?? 20)
+    .offset(opts?.offset ?? 0);
+}
+
+export async function getPostBySlugUnified(slug: string): Promise<PostRow | null> {
+  if (useAppwrite()) {
+    return (await getPostBySlugAppwrite(slug)) as unknown as PostRow | null;
+  }
+  const [row] = await db
+    .select()
+    .from(posts)
+    .where(and(eq(posts.slug, slug), eq(posts.status, 'published')))
+    .limit(1);
+  return row ?? null;
 }
