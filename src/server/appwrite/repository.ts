@@ -121,7 +121,7 @@ export async function listPublishedPostsAppwrite(opts?: { category?: string; lim
     Query.orderDesc('publishedAt'),
     Query.limit(Math.min(Math.max(opts?.limit ?? 20, 1), 100)),
   ];
-  if (opts?.category) {
+  if (opts?.category && opts.category !== 'All') {
     queries.push(Query.equal('category', opts.category));
   }
 

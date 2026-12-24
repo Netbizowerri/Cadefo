@@ -80,7 +80,7 @@ export function AdminDashboardPage() {
 
   const [postsList, setPostsList] = useState<Array<Record<string, unknown>>>([]);
   const [postEditor, setPostEditor] = useState({
-    id: 0,
+    id: 0 as string | number,
     title: '',
     slug: '',
     category: 'News Bulletin',
@@ -1194,8 +1194,10 @@ export function AdminDashboardPage() {
             <form
               onSubmit={async (e) => {
                 e.preventDefault();
-                const isEdit = postEditor.id > 0;
-                const url = isEdit ? `/api/admin/posts/${postEditor.id}` : '/api/admin/posts';
+                const isEdit = Boolean(postEditor.id);
+                const url = isEdit
+                  ? `/api/admin/posts/${encodeURIComponent(String(postEditor.id))}`
+                  : '/api/admin/posts';
                 const res = await adminFetch(url, {
                   method: isEdit ? 'PATCH' : 'POST',
                   body: JSON.stringify(postEditor),
@@ -1326,7 +1328,7 @@ export function AdminDashboardPage() {
                 >
                   {postEditor.id ? 'Save Article Changes' : 'Publish Article'}
                 </button>
-                {postEditor.id > 0 && (
+                {postEditor.id && (
                   <button
                     type="button"
                     onClick={() =>
@@ -1354,7 +1356,7 @@ export function AdminDashboardPage() {
 
             <div className="bg-white border border-[#E5DFD3] rounded-2xl p-6 divide-y divide-stone-100">
               {postsList.map((p) => {
-                const id = Number(p['id']);
+                const id = String(p['id'] ?? '');
                 return (
                   <div
                     key={id}
@@ -1391,7 +1393,7 @@ export function AdminDashboardPage() {
                       <button
                         type="button"
                         onClick={async () => {
-                          await adminFetch(`/api/admin/posts/${id}`, { method: 'DELETE' });
+                          await adminFetch(`/api/admin/posts/${encodeURIComponent(id)}`, { method: 'DELETE' });
                           void loadTabData('posts');
                         }}
                         className="text-red-700 cursor-pointer"

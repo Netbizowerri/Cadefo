@@ -20,7 +20,6 @@ import {
   payments,
   posts,
   referralRewards,
-  settings,
 } from '../db/schema.ts';
 import { adminAuth } from '../lib/firebase-admin.ts';
 import { getActiveBackend, isAppwriteConfigured } from './appwrite/config.ts';
@@ -39,8 +38,15 @@ import {
 } from './seed.ts';
 import {
   getSettingsMapUnified,
+  setSettingUnified,
+  logAuditUnified,
   getPublishedPostsUnified,
   getPostBySlugUnified,
+  getRelatedPostsUnified,
+  getAllPostsUnified,
+  createPostUnified,
+  updatePostUnified,
+  deletePostUnified,
 } from './db/unified.ts';
 import {
   UPLOAD_ROOT,
@@ -63,6 +69,18 @@ const CLAIM_DOCS_DIR = path.join(UPLOAD_ROOT, 'insurance-claims');
 fs.mkdirSync(CHAPLAIN_CV_DIR, { recursive: true });
 fs.mkdirSync(CLAIM_DOCS_DIR, { recursive: true });
 
+class FileTypeValidationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'FileTypeValidationError';
+  }
+}
+
+const FILE_TYPE_VALIDATION_MESSAGES = new Set([
+  'CV must be a PDF document (max 5MB).',
+  'Claim documents must be PDF, JPG, or PNG files (max 5MB each).',
+]);
+
 const cvUpload = multer({
   storage: multer.diskStorage({
     destination: (_req, _file, cb) => cb(null, CHAPLAIN_CV_DIR),
@@ -77,7 +95,7 @@ const cvUpload = multer({
     if (file.mimetype === 'application/pdf' || ext === '.pdf') {
       cb(null, true);
     } else {
-      cb(new Error('CV must be a PDF document (max 5MB).'));
+      cb(new FileTypeValidationError('CV must be a PDF document (max 5MB).'));
     }
   },
 });
@@ -101,7 +119,7 @@ const claimDocsUpload = multer({
     ) {
       cb(null, true);
     } else {
-      cb(new Error('Claim documents must be PDF, JPG, or PNG files (max 5MB each).'));
+      cb(new FileTypeValidationError('Claim documents must be PDF, JPG, or PNG files (max 5MB each).'));
     }
   },
 });
@@ -269,21 +287,15 @@ export function createApiRouter() {
     const limit = Math.min(20, Math.max(1, Number(req.query['limit'] || '9')));
     const offset = (page - 1) * limit;
 
-    const rows = await getPublishedPostsUnified({ category, limit, offset });
-
-    const filtered = search
-      ? rows.filter(
-          (p) =>
-            String(p.title || '').toLowerCase().includes(search.toLowerCase()) ||
-            String(p.excerpt || '').toLowerCase().includes(search.toLowerCase()),
-        )
-      : rows;
-
-    const total = filtered.length;
-    const paginated = filtered.slice(offset, offset + limit);
+    const { posts, total } = await getPublishedPostsUnified({
+      category,
+      search,
+      limit,
+      offset,
+    });
 
     res.json({
-      posts: paginated,
+      posts,
       pagination: {
         page,
         limit,
@@ -302,12 +314,7 @@ export function createApiRouter() {
       return;
     }
 
-    const related = await db
-      .select()
-      .from(posts)
-      .where(and(eq(posts.status, 'published'), sql`${posts.id} <> ${post.id}`))
-      .orderBy(desc(posts.publishedAt))
-      .limit(3);
+    const related = await getRelatedPostsUnified(slug, post.id);
 
     res.json({ post, related });
   });
@@ -2258,8 +2265,8 @@ export function createApiRouter() {
 
   // Admin: Blog & News (Super Admin AND Editor)
   router.get('/admin/posts', requireAdminAuth, async (_req, res) => {
-    const rows = await db.select().from(posts).orderBy(desc(posts.createdAt));
-    res.json({ posts: rows });
+    const { posts, total } = await getAllPostsUnified({ limit: 100, offset: 0 });
+    res.json({ posts, total });
   });
 
   router.post('/admin/posts', requireAdminAuth, async (req: AuthedRequest, res) => {
@@ -2287,28 +2294,25 @@ export function createApiRouter() {
       .replace(/[^a-z0-9-]+/g, '-')
       .replace(/^-|-$/g, '');
 
-    const [created] = await db
-      .insert(posts)
-      .values({
-        title: parsed.data.title.trim(),
-        slug: cleanSlug,
-        category: parsed.data.category,
-        excerpt: parsed.data.excerpt.trim(),
-        body: parsed.data.body.trim(),
-        coverUrl: sanitizeUrl(parsed.data.coverUrl) || null,
-        author: parsed.data.author.trim(),
-        status: parsed.data.status,
-        publishedAt: parsed.data.status === 'published' ? new Date() : null,
-        seoTitle: parsed.data.seoTitle?.trim() || null,
-        seoDescription: parsed.data.seoDescription?.trim() || null,
-      })
-      .returning();
+    const created = await createPostUnified({
+      title: parsed.data.title.trim(),
+      slug: cleanSlug,
+      category: parsed.data.category,
+      excerpt: parsed.data.excerpt.trim(),
+      body: parsed.data.body.trim(),
+      coverUrl: sanitizeUrl(parsed.data.coverUrl) || null,
+      author: parsed.data.author.trim(),
+      status: parsed.data.status,
+      publishedAt: parsed.data.status === 'published' ? new Date() : null,
+      seoTitle: parsed.data.seoTitle?.trim() || null,
+      seoDescription: parsed.data.seoDescription?.trim() || null,
+    });
 
     res.status(201).json({ post: created });
   });
 
   router.patch('/admin/posts/:id', requireAdminAuth, async (req, res) => {
-    const id = Number(req.params['id']);
+    const id = String(req.params['id'] ?? '').trim();
     const schema = z.object({
       title: z.string().min(3).max(200).optional(),
       category: z.enum(['News Bulletin', 'Blog', 'Announcements', 'Insurance']).optional(),
@@ -2338,7 +2342,7 @@ export function createApiRouter() {
     if (parsed.data.seoTitle !== undefined) updateSet.seoTitle = parsed.data.seoTitle;
     if (parsed.data.seoDescription !== undefined) updateSet.seoDescription = parsed.data.seoDescription;
 
-    const [updated] = await db.update(posts).set(updateSet).where(eq(posts.id, id)).returning();
+    const updated = await updatePostUnified(id, updateSet);
     if (!updated) {
       res.status(404).json({ error: 'Post not found.' });
       return;
@@ -2347,8 +2351,8 @@ export function createApiRouter() {
   });
 
   router.delete('/admin/posts/:id', requireAdminAuth, async (req, res) => {
-    const id = Number(req.params['id']);
-    await db.delete(posts).where(eq(posts.id, id));
+    const id = String(req.params['id'] ?? '').trim();
+    await deletePostUnified(id);
     res.json({ ok: true });
   });
 
@@ -2392,16 +2396,10 @@ export function createApiRouter() {
     }
 
     for (const [key, value] of Object.entries(parsed.data)) {
-      await db
-        .insert(settings)
-        .values({ key, value, updatedAt: new Date() })
-        .onConflictDoUpdate({
-          target: settings.key,
-          set: { value, updatedAt: new Date() },
-        });
+      await setSettingUnified(key, value);
     }
 
-    await db.insert(auditLog).values({
+    await logAuditUnified({
       actor: req.session!.email,
       action: 'settings_updated',
       entity: 'settings',
@@ -2503,8 +2501,12 @@ export function createApiRouter() {
   router.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     console.error('API Error:', err);
     const message = err instanceof Error ? err.message : 'An unexpected error occurred.';
-    // Multer errors are 400; unexpected server errors are 500
-    const statusCode = err instanceof multer.MulterError ? 400 : 500;
+    // Multer and file-type validation errors are 400; unexpected server errors are 500
+    const isValidationError =
+      err instanceof multer.MulterError ||
+      err instanceof FileTypeValidationError ||
+      (err instanceof Error && FILE_TYPE_VALIDATION_MESSAGES.has(err.message));
+    const statusCode = isValidationError ? 400 : 500;
     res.status(statusCode).json({ error: message });
   });
 
