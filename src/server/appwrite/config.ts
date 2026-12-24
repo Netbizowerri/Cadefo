@@ -1,4 +1,5 @@
-import { Client, Databases, Storage, Users } from 'node-appwrite';
+import { createHash } from 'node:crypto';
+import { Client, TablesDB, Storage, Users } from 'node-appwrite';
 
 export const APPWRITE_COLLECTIONS = {
   counters: 'counters',
@@ -73,7 +74,7 @@ export function getActiveBackend(): 'appwrite' | 'cloudsql' {
 
 export interface AppwriteServerClients {
   client: Client;
-  databases: Databases;
+  tablesDb: TablesDB;
   storage: Storage;
   users: Users;
   databaseId: string;
@@ -87,6 +88,58 @@ export interface AppwriteServerClients {
 let cachedClients: AppwriteServerClients | null = null;
 let cachedKeySignature = '';
 
+const TRANSIENT_NETWORK_CODES = new Set([
+'ENOTFOUND',
+'EAI_AGAIN',
+'ECONNRESET',
+'ECONNREFUSED',
+'ETIMEDOUT',
+'EPIPERESET',
+]);
+
+function isTransientNetworkError(err: unknown): boolean {
+if (!err || typeof err !== 'object') return false;
+const cause = (err as { cause?: unknown }).cause;
+const code = (cause && typeof cause === 'object' ? (cause as { code?: unknown }).code : undefined);
+if (typeof code === 'string' && TRANSIENT_NETWORK_CODES.has(code)) return true;
+// Undici surfaces DNS blips as "fetch failed" without a usable message otherwise.
+const message = (err as { message?: unknown }).message;
+return typeof message === 'string' && /fetch failed|socket hang up/i.test(message);
+}
+
+/**
+ * Retries Appwrite SDK calls on transient DNS/socket failures so a single
+ * resolver hiccup does not surface as a 500 to the browser.
+ */
+function withRetry<TArgs extends unknown[], TResult>(
+fn: (...args: TArgs) => Promise<TResult>,
+retries = 3,
+): (...args: TArgs) => Promise<TResult> {
+return async (...args: TArgs) => {
+let lastError: unknown;
+for (let attempt = 0; attempt <= retries; attempt++) {
+try {
+return await fn(...args);
+} catch (err) {
+if (!isTransientNetworkError(err) || attempt === retries) throw err;
+lastError = err;
+await new Promise((resolve) => setTimeout(resolve, 250 * (attempt + 1)));
+}
+}
+throw lastError;
+};
+}
+
+function withServiceRetry<TService extends object>(service: TService): TService {
+return new Proxy(service, {
+get(target, property, receiver) {
+const value = Reflect.get(target, property, receiver);
+if (typeof value !== 'function') return value;
+return withRetry(value.bind(target) as (...args: unknown[]) => Promise<unknown>);
+},
+});
+}
+
 /**
  * Returns memoized server-side Appwrite SDK clients configured via environment variables.
  * Never call from browser/client code — requires server-side APPWRITE_API_KEY.
@@ -99,7 +152,8 @@ export function getAppwriteClients(): AppwriteServerClients {
     );
   }
 
-  const signature = `${env.endpoint}|${env.projectId}|${env.databaseId}|${env.buckets.chaplainCvs}|${env.buckets.claimDocs}|${env.buckets.ebooks}`;
+  // Include a non-reversible digest of the API key so rotating credentials invalidates the cache.
+const signature = `${env.endpoint}|${env.projectId}|${env.databaseId}|${env.buckets.chaplainCvs}|${env.buckets.claimDocs}|${env.buckets.ebooks}|${createHash('sha256').update(env.apiKey).digest('hex')}`;
   if (cachedClients && cachedKeySignature === signature) {
     return cachedClients;
   }
@@ -110,13 +164,13 @@ export function getAppwriteClients(): AppwriteServerClients {
     .setKey(env.apiKey);
 
   cachedClients = {
-    client,
-    databases: new Databases(client),
-    storage: new Storage(client),
-    users: new Users(client),
-    databaseId: env.databaseId,
-    buckets: env.buckets,
-  };
+  client,
+  tablesDb: withServiceRetry(new TablesDB(client)),
+  storage: withServiceRetry(new Storage(client)),
+  users: withServiceRetry(new Users(client)),
+  databaseId: env.databaseId,
+  buckets: env.buckets,
+};
   cachedKeySignature = signature;
 
   return cachedClients;

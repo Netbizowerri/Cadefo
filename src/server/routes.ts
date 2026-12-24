@@ -49,6 +49,12 @@ import {
   createPostUnified,
   updatePostUnified,
   deletePostUnified,
+  getMemberByEmailUnified,
+  getMemberByMembershipNumberUnified,
+  createMemberUnified,
+  updateMemberUnified,
+  createFeeLedgerUnified,
+  createPaymentUnified,
 } from './db/unified.ts';
 import {
   UPLOAD_ROOT,
@@ -513,13 +519,9 @@ export function createApiRouter() {
     }
 
     const cleanEmail = parsed.data.email.trim().toLowerCase();
-    const existing = await db
-      .select()
-      .from(members)
-      .where(eq(members.email, cleanEmail))
-      .limit(1);
+    const existing = await getMemberByEmailUnified(cleanEmail);
 
-    if (existing.length > 0 && existing[0].status === 'active') {
+    if (existing && existing.status === 'active') {
       res.status(409).json({
         error: 'An active Business Club account already exists for this email. Please log in instead.',
       });
@@ -535,11 +537,7 @@ export function createApiRouter() {
     if (rawRef.length > 0) {
       const normalizedCode = normalizeMembershipNumber(rawRef);
       if (/^CADEFO-\d{4,}$/.test(normalizedCode)) {
-        const [refMember] = await db
-          .select()
-          .from(members)
-          .where(and(eq(members.membershipNumber, normalizedCode), eq(members.status, 'active')))
-          .limit(1);
+        const refMember = await getMemberByMembershipNumberUnified(normalizedCode, 'active');
         if (refMember) {
           referrerMemberId = refMember.id;
           referrerResolved = true;
@@ -558,60 +556,53 @@ export function createApiRouter() {
     const passwordHash = hashPassword(parsed.data.password);
 
     let memberRecord: typeof members.$inferSelect;
-    if (existing.length > 0 && existing[0].status === 'pending') {
-      const [updated] = await db
-        .update(members)
-        .set({
-          fullName: parsed.data.fullName.trim(),
-          phone: parsed.data.phone.trim(),
-          gender: parsed.data.gender?.trim() || null,
-          address: parsed.data.address?.trim() || null,
-          city: parsed.data.city?.trim() || null,
-          state: parsed.data.state?.trim() || null,
-          country: parsed.data.country.trim(),
-          occupation: parsed.data.occupation?.trim() || null,
-          church: parsed.data.church?.trim() || null,
-          bankName: parsed.data.bankName?.trim() || null,
-          accountNumber: parsed.data.accountNumber?.trim() || null,
-          accountName: parsed.data.accountName?.trim() || null,
-          passwordHash,
-          referrerMemberId,
-          referrerNameText,
-          referrerResolved,
-        })
-        .where(eq(members.id, existing[0].id))
-        .returning();
+    if (existing && existing.status === 'pending') {
+      const [updated] = await updateMemberUnified(existing.id, {
+        fullName: parsed.data.fullName.trim(),
+        phone: parsed.data.phone.trim(),
+        gender: parsed.data.gender?.trim() || null,
+        address: parsed.data.address?.trim() || null,
+        city: parsed.data.city?.trim() || null,
+        state: parsed.data.state?.trim() || null,
+        country: parsed.data.country.trim(),
+        occupation: parsed.data.occupation?.trim() || null,
+        church: parsed.data.church?.trim() || null,
+        bankName: parsed.data.bankName?.trim() || null,
+        accountNumber: parsed.data.accountNumber?.trim() || null,
+        accountName: parsed.data.accountName?.trim() || null,
+        passwordHash,
+        referrerMemberId,
+        referrerNameText,
+        referrerResolved,
+      });
       memberRecord = updated;
     } else {
-      const [inserted] = await db
-        .insert(members)
-        .values({
-          fullName: parsed.data.fullName.trim(),
-          email: cleanEmail,
-          phone: parsed.data.phone.trim(),
-          gender: parsed.data.gender?.trim() || null,
-          address: parsed.data.address?.trim() || null,
-          city: parsed.data.city?.trim() || null,
-          state: parsed.data.state?.trim() || null,
-          country: parsed.data.country.trim(),
-          occupation: parsed.data.occupation?.trim() || null,
-          church: parsed.data.church?.trim() || null,
-          bankName: parsed.data.bankName?.trim() || null,
-          accountNumber: parsed.data.accountNumber?.trim() || null,
-          accountName: parsed.data.accountName?.trim() || null,
-          passwordHash,
-          status: 'pending',
-          referrerMemberId,
-          referrerNameText,
-          referrerResolved,
-        })
-        .returning();
+      const inserted = await createMemberUnified({
+        fullName: parsed.data.fullName.trim(),
+        email: cleanEmail,
+        phone: parsed.data.phone.trim(),
+        gender: parsed.data.gender?.trim() || null,
+        address: parsed.data.address?.trim() || null,
+        city: parsed.data.city?.trim() || null,
+        state: parsed.data.state?.trim() || null,
+        country: parsed.data.country.trim(),
+        occupation: parsed.data.occupation?.trim() || null,
+        church: parsed.data.church?.trim() || null,
+        bankName: parsed.data.bankName?.trim() || null,
+        accountNumber: parsed.data.accountNumber?.trim() || null,
+        accountName: parsed.data.accountName?.trim() || null,
+        passwordHash,
+        status: 'pending',
+        referrerMemberId,
+        referrerNameText,
+        referrerResolved,
+      });
       memberRecord = inserted;
 
       const now = new Date();
       const nextYear = new Date(now);
       nextYear.setFullYear(nextYear.getFullYear() + 1);
-      await db.insert(feeLedger).values({
+      await createFeeLedgerUnified({
         memberId: memberRecord.id,
         periodStart: now,
         periodEnd: nextYear,
@@ -622,7 +613,7 @@ export function createApiRouter() {
     }
 
     const reference = `CADEFO-PSK-${Date.now()}-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
-    await db.insert(payments).values({
+    await createPaymentUnified({
       memberId: memberRecord.id,
       type: 'membership',
       description: 'World Christian Business Club Annual Membership',

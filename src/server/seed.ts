@@ -62,10 +62,16 @@ async function runSeed(): Promise<void> {
 
   // 1. Seed default settings idempotently
   for (const [key, value] of Object.entries(DEFAULT_SETTINGS)) {
-    await db
-      .insert(settings)
-      .values({ key, value })
-      .onConflictDoNothing({ target: settings.key });
+    try {
+      await db
+        .insert(settings)
+        .values({ key, value })
+        .onConflictDoNothing({ target: settings.key });
+    } catch (err) {
+      // Non-fatal: settings table may not be migrated yet (missing updated_at column, etc.)
+      // Appwrite backend handles settings independently; this only applies to Cloud SQL.
+      console.warn(`Skipping settings seed for "${key}":`, (err as Error).message);
+    }
   }
 
   // 2. Seed initial posts if none exist
