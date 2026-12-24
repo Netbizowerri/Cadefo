@@ -1,3 +1,4 @@
+import 'express-async-errors';
 import express from 'express';
 import { createApiRouter } from './routes.ts';
 
@@ -25,6 +26,28 @@ export function createApp() {
 
   // Mount API routes
   app.use('/api', createApiRouter());
+
+  // Always return JSON for unhandled API errors instead of an HTML error page.
+  app.use(
+    (
+      err: unknown,
+      _req: express.Request,
+      res: express.Response,
+      next: express.NextFunction,
+    ) => {
+      if (res.headersSent) {
+        next(err);
+        return;
+      }
+      const message = err instanceof Error ? err.message : '';
+      if (message.includes('Appwrite is not configured')) {
+        res.status(503).json({ error: 'Appwrite is not configured.' });
+        return;
+      }
+      console.error('Unhandled API error:', err);
+      res.status(500).json({ error: 'Internal server error.' });
+    },
+  );
 
   return app;
 }

@@ -48,12 +48,27 @@ export function isAppwriteConfigured(): boolean {
   return Boolean(endpoint && projectId && apiKey);
 }
 
+export function isCloudSqlConfigured(): boolean {
+  const host = (process.env['SQL_HOST'] || '').trim();
+  const user = (process.env['SQL_USER'] || '').trim();
+  const database = (process.env['SQL_DB_NAME'] || '').trim();
+  return Boolean(host && user && database);
+}
+
 export function getActiveBackend(): 'appwrite' | 'cloudsql' {
   const preferred = (process.env['DATABASE_BACKEND'] || '').trim().toLowerCase();
-  if (preferred === 'appwrite' && isAppwriteConfigured()) {
+  if (preferred === 'appwrite') {
+    // Keep Appwrite selected even if incomplete so callers fail with a clear
+    // "Appwrite is not configured" message instead of attempting Cloud SQL.
     return 'appwrite';
   }
-  return 'cloudsql';
+  if (preferred === 'cloudsql') {
+    return 'cloudsql';
+  }
+  if (isAppwriteConfigured()) {
+    return 'appwrite';
+  }
+  return isCloudSqlConfigured() ? 'cloudsql' : 'appwrite';
 }
 
 export interface AppwriteServerClients {

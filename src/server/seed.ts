@@ -8,7 +8,7 @@ import {
   referralRewards,
   settings,
 } from '../db/schema.ts';
-import { getActiveBackend } from './appwrite/config.ts';
+import { getActiveBackend, isCloudSqlConfigured } from './appwrite/config.ts';
 import { hashPassword } from './security.ts';
 import { getSettingsMapUnified } from './db/unified.ts';
 
@@ -56,7 +56,7 @@ export async function ensureSeeded(): Promise<void> {
 async function runSeed(): Promise<void> {
   // Appwrite deployments are provisioned by `npm run appwrite:setup` and do not
   // require a Cloud SQL connection for relational seeding.
-  if (getActiveBackend() === 'appwrite') {
+  if (getActiveBackend() === 'appwrite' || !isCloudSqlConfigured()) {
     return;
   }
 

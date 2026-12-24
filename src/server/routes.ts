@@ -2325,8 +2325,11 @@ export function createApiRouter() {
       err instanceof multer.MulterError ||
       err instanceof FileTypeValidationError ||
       (err instanceof Error && FILE_TYPE_VALIDATION_MESSAGES.has(err.message));
-    const statusCode = isValidationError ? 400 : 500;
-    res.status(statusCode).json({ error: message });
+    if (err instanceof Error && message.includes('Appwrite is not configured')) {
+      res.status(503).json({ error: 'Appwrite is not configured.' });
+      return;
+    }
+    res.status(isValidationError ? 400 : 500).json({ error: message });
   });
 
   return router;
