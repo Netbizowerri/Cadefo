@@ -63,7 +63,7 @@ const cvUpload = multer({
   storage: multer.diskStorage({
     destination: (_req, _file, cb) => cb(null, CHAPLAIN_CV_DIR),
     filename: (_req, file, cb) => {
-      const ext = path.extname(file.originalname).toLowerCase() === '.pdf' ? '.pdf' : '.pdf';
+      const ext = '.pdf';
       cb(null, `cv-${Date.now()}-${crypto.randomBytes(6).toString('hex')}${ext}`);
     },
   }),
@@ -2486,6 +2486,22 @@ export function createApiRouter() {
       res.status(400).json({ error: 'You cannot remove your own active administrator account.' });
       return;
     }
+    // Prevent deleting the last remaining super_admin
+    const adminToDelete = await db
+      .select({ id: adminUsers.id, role: adminUsers.role })
+      .from(adminUsers)
+      .where(eq(adminUsers.id, id))
+      .limit(1);
+    if (adminToDelete.length > 0 && adminToDelete[0].role === 'super_admin') {
+      const superAdminCount = await db
+        .select({ id: adminUsers.id })
+        .from(adminUsers)
+        .where(eq(adminUsers.role, 'super_admin'));
+      if (superAdminCount.length <= 1) {
+        res.status(400).json({ error: 'Cannot delete the last remaining Super Admin account.' });
+        return;
+      }
+    }
     await db.delete(adminUsers).where(eq(adminUsers.id, id));
     res.json({ ok: true });
   });
@@ -2499,7 +2515,11 @@ export function createApiRouter() {
   router.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     console.error('API Error:', err);
     const message = err instanceof Error ? err.message : 'An unexpected error occurred.';
-    res.status(400).json({ error: message });
+    // Multer errors and validation errors are 400; unexpected server errors are 500
+    const statusCode = err instanceof Error && (err.message.includes('Multer') || err.message.includes('must be'))
+      ? 400
+      : 500;
+    res.status(statusCode).json({ error: message });
   });
 
   return router;
