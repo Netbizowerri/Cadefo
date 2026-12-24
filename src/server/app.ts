@@ -44,6 +44,16 @@ export function createApp() {
         res.status(503).json({ error: 'Appwrite is not configured.' });
         return;
       }
+      if (
+        message.includes('api_key_invalid') ||
+        message.includes('API key sent in the X-Appwrite-Key header is not valid')
+      ) {
+        console.error('Unhandled API error:', err);
+        res.status(503).json({
+          error: 'Appwrite server API key is invalid for the configured project.',
+        });
+        return;
+      }
       console.error('Unhandled API error:', err);
       res.status(500).json({ error: 'Internal server error.' });
     },

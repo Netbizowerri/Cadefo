@@ -2329,6 +2329,15 @@ export function createApiRouter() {
       res.status(503).json({ error: 'Appwrite is not configured.' });
       return;
     }
+    const isAppwriteKeyError =
+      message.includes('api_key_invalid') ||
+      message.includes('API key sent in the X-Appwrite-Key header is not valid');
+    if (isAppwriteKeyError) {
+      res.status(503).json({
+        error: 'Appwrite server API key is invalid for the configured project.',
+      });
+      return;
+    }
     res.status(isValidationError ? 400 : 500).json({ error: message });
   });
 
