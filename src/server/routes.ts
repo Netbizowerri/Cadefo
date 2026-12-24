@@ -557,7 +557,7 @@ export function createApiRouter() {
 
     let memberRecord: typeof members.$inferSelect;
     if (existing && existing.status === 'pending') {
-      const [updated] = await updateMemberUnified(existing.id, {
+      const updated = await updateMemberUnified(existing.id, {
         fullName: parsed.data.fullName.trim(),
         phone: parsed.data.phone.trim(),
         gender: parsed.data.gender?.trim() || null,
